@@ -11,7 +11,7 @@ export function WhatsAppLink({
   return (
     <a
       className={className}
-      href={`https://wa.me/${siteConfig.whatsapp}`}
+      href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.trialOffer.whatsappMessage)}`}
       target="_blank"
       rel="noopener noreferrer"
     >

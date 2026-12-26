@@ -8,3 +8,8 @@ dist/
 test-results/
 playwright-report/
 artifacts/
+
+registrations/
+*registrations*.csv
+*admin-credentials*.json
+*admin-login*.txt

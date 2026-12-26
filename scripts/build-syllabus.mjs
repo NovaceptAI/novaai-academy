@@ -4,6 +4,12 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+if (!process.argv.includes("--legacy-preview")) {
+  console.error(
+    "The published syllabus is the supplied v2 PDF. The HTML source is an older edition. Use --legacy-preview to render it into docs/syllabus/archive without replacing the current download.",
+  );
+  process.exit(1);
+}
 const font = async (name, file, weight) =>
   `@font-face { font-family: '${name}'; font-weight: ${weight}; src: url(data:font/woff2;base64,${(await readFile(path.join(root, "node_modules/@fontsource", file))).toString("base64")}) format('woff2'); }`;
 const fonts = await Promise.all([
@@ -42,15 +48,12 @@ try {
     tagged: true,
     outline: true,
   });
-  await mkdir(path.join(root, "public/downloads"), { recursive: true });
-  for (const filename of [
-    "NovaAI_Academy_Syllabus.pdf",
-    "public/downloads/NovaAI_Academy_Syllabus.pdf",
-  ]) {
+  await mkdir(path.join(root, "docs/syllabus/archive"), { recursive: true });
+  for (const filename of ["docs/syllabus/archive/legacy-html-preview.pdf"]) {
     await writeFile(path.join(root, filename), pdf);
   }
   console.log(
-    `Generated AI programme syllabus (${pdf.length} bytes) from docs/syllabus/syllabus.html`,
+    `Generated legacy syllabus preview (${pdf.length} bytes) in docs/syllabus/archive/legacy-html-preview.pdf. Published v2 PDF unchanged.`,
   );
 } finally {
   await browser.close();

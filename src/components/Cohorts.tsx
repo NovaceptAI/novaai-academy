@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { cohorts } from "../data/site-config";
+import { cohorts, siteConfig } from "../data/site-config";
 import { SectionLabel } from "./Shared";
 export function CohortArt({ kind }: { kind: string }) {
   return (
@@ -73,6 +73,12 @@ export function Cohorts() {
                 <p className="eyebrow">{c.tag}</p>
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
+                <p className="cohort-price">
+                  ₹{c.monthlyFee.toLocaleString("en-IN")}/month
+                </p>
+                <p>
+                  {c.intakeSeats} seats · {c.batchSize} students per batch
+                </p>
                 <div className="skill-tags">
                   {c.skills.map((s) => (
                     <span key={s}>{s}</span>
@@ -86,7 +92,7 @@ export function Cohorts() {
           ))}
         </div>
         <div className="path-footer">
-          <span>Different starting points. The same builder mindset.</span>
+          <span>{siteConfig.toolsBenefit}</span>
           <span className="eyebrow">
             EXPLORE <ArrowUpRight size={14} /> BUILD <ArrowUpRight size={14} />{" "}
             INNOVATE
@@ -116,7 +122,7 @@ export function Philosophy() {
           ↘
         </span>
       </div>
-      <div className="philosophy-dark">
+      <div className="philosophy-creative">
         <p className="eyebrow">THE PRACTICE / 02</p>
         <h2>
           BUILD

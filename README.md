@@ -1,12 +1,12 @@
 # NovaAI Academy
 
-Official website for NovaAI Academy by NovaceptAI—practical, project-based AI education for students from Class 8 through university.
+Official website for NovaAI Academy by NovaceptAI—practical, project-based AI education for students from Class 6 through university.
 
-A responsive, single-page launch site for AI Explorers, AI Builders and AI Innovators. It includes an interactive learning orbit, cohort paths, a learning journey, expandable programmes, example project previews and a browser-only WhatsApp enquiry builder.
+A responsive, single-page launch site for AI Explorers, AI Builders and AI Innovators. It includes an interactive learning orbit, cohort paths, a learning journey, expandable programmes, example project previews and one guided registration journey with manual WhatsApp follow-up.
 
 ## Stack and setup
 
-React 19, TypeScript, Vite, plain responsive CSS, Lucide icons and locally hosted Inter/Space Grotesk fonts. No backend, environment variables, analytics, authentication or payment integration is required. Node.js 22 LTS and npm are recommended. The lockfile is committed for reproducible installations.
+React 19, TypeScript, Vite, plain responsive CSS, Lucide icons and locally hosted Inter/Space Grotesk fonts. The main site is static; registrations use a small Node service behind Nginx. There is no payment integration or student login. Node.js 22 LTS and npm are recommended. The lockfile is committed for reproducible installations.
 
 ```sh
 npm ci
@@ -25,16 +25,16 @@ npm run preview
 ## Content and structure
 
 - `src/data/site-config.ts`: business identity, parent-company link, start date, contact details, cohorts, audience ranges, programme summaries, navigation, enquiry options and social metadata. The proposed domain is documentation only; it is not advertised as an active canonical URL.
-- `src/data/programmes.ts`: proposed formats, session counts and lengths, teaching hours, prerequisites, learning highlights, final outcomes, readiness note and syllabus download metadata. Fees and reservation amounts remain `null`. Detailed weekly content stays in the PDF, rather than being duplicated on the homepage.
-- `docs/syllabus/syllabus.html`: editable source for the seven-page AI programme syllabus. It preserves the founding curriculum, uses “Class” terminology and distinguishes school tuition from AI programmes.
-- `public/downloads/NovaAI_Academy_Syllabus.pdf`: generated download, byte-identical to `NovaAI_Academy_Syllabus.pdf` at the repository root. The original supplied PDF is retained in `docs/syllabus/archive/`.
-- `src/components/`: reusable Header, Hero, Cohorts, Philosophy, Learning, Programmes, BuildLab, Confidence, About, FoundingCohort, Contact, Footer and shared brand/WhatsApp elements. The build lab is split into a separate lazy-loaded chunk. Cohort IDs provide stable deep links and can support future programme routes.
+- `src/data/programmes.ts`: proposed formats, session counts and lengths, teaching hours, prerequisites, learning highlights, final outcomes, readiness note and syllabus download metadata. Monthly programme fees are ₹3,000 / ₹4,000 / ₹5,000, from the supplied syllabus and updated pamphlet; reservation amounts remain `null`. Detailed weekly content stays in the PDF, rather than being duplicated on the homepage.
+- `docs/syllabus/syllabus.html`: legacy editable source for the earlier seven-page edition; it does not generate the current v2 syllabus.
+- `public/downloads/NovaAI_Academy_Syllabus.pdf`: current 17-page download, byte-identical to `NovaAI_Academy_Syllabus.pdf` at the repository root and the supplied `public/NovaAI_Academy_Syllabus_v2 (2).pdf`. Earlier editions are retained in `docs/syllabus/archive/`.
+- `src/components/`: reusable Header, Hero, Cohorts, Philosophy, Learning, Programmes, BuildLab, Confidence, About, FoundingCohort, Contact, Footer and shared brand/WhatsApp elements. The build lab renders with the page to keep direct registration anchors stable. Cohort IDs provide stable deep links and can support future programme routes.
 - `src/styles.css`: visual system, responsive layouts, focus treatment and reduced-motion overrides.
 - `vite.config.ts`: build-time SEO/social metadata and factual EducationalOrganization JSON-LD sourced from the central configuration.
 - `public/favicon.svg`: academy monogram.
 - `tests/`: browser interaction tests and visual/accessibility audit.
 
-The form checks required fields and phone syntax, then prepares all eight fields in an encoded WhatsApp URL. It shows a “Continue to WhatsApp” link; the user reviews and sends the enquiry in WhatsApp. Preparing the message does not transmit or store form values. No enquiry is represented as sent or registered before that handoff. School-category selections display the parent/guardian notice. Timing choices are preferences, not confirmed batch slots.
+The full-screen journey at `#register` asks for interest, then class, then name/WhatsApp number and parent/adult consent. School Computer Tuition adds a required board step between class and contact. It saves through the existing registration service as schema 8, preserving older versions. Older `#orientation` and `#contact` links open the same dialog. Answers remain in memory until consent and submission; Back preserves them and Close clears them. Trial requests are enquiries, not confirmed appointments. Follow-up is manual.
 
 ## Browser verification
 
@@ -44,7 +44,7 @@ npm test
 npm run audit:visual
 ```
 
-The tests cover desktop and mobile navigation, all internal anchor targets, three cohort panels, learning interactions, form validation, message structure, all WhatsApp destinations, reduced motion and overflow at 320, 375, 390, 768, 1024 and 1440px. They also verify cohort enquiry links preserve all other form fields, invalidate stale prepared messages, and that the downloadable PDF has the correct MIME type and is byte-identical to the current canonical PDF. The audit checks WCAG A/AA rules with axe and saves full-page desktop/mobile screenshots to ignored `artifacts/`. Run the dev server on port 4173 before the visual audit; the test suite starts its own server if needed. Automated checks supplement visual review and do not guarantee accessibility in every assistive technology.
+The tests cover desktop and mobile navigation, all internal anchor targets, three cohort panels, learning interactions, form validation, message structure, all WhatsApp destinations, reduced motion and overflow at 320, 375, 390, 768, 1024 and 1440px. They also verify all interests/classes, University eligibility, international qualifications/numbers, Back/Close/QR entry, failed-save recovery and that the downloadable PDF has the correct MIME type and is byte-identical to the current canonical PDF. The isolated server/dashboard scripts cover schema compatibility, durable records and CSV export; the analytics script checks that only safe category/step events are recorded. The audit checks WCAG A/AA rules with axe and saves full-page desktop/mobile screenshots to ignored `artifacts/`. Run the dev server on port 4173 before the visual audit; the test suite starts its own server if needed. Automated checks supplement visual review and do not guarantee accessibility in every assistive technology.
 
 ```sh
 npm run format
@@ -65,18 +65,30 @@ Server-specific deployment instructions and HTTP/HTTPS Nginx configurations are 
 
 ## AI programmes and school tuition
 
-The homepage offers two routes: **AI & Coding Programmes** and **School Computer Tuition**. `src/data/tuition.ts` holds the route copy, school subject enquiry options and board choices. `LearningRoutes.tsx` provides the route chooser, `Tuition.tsx` displays subject options, and `TuitionFields.tsx` holds the tuition form fields. `Contact.tsx` prepares route-specific WhatsApp messages. Inactive fieldsets are hidden and disabled so their values are retained but do not block validation or enter the other route’s message.
+The homepage offers two routes: **AI & Coding Programmes** and **School Computer Tuition**. `src/data/tuition.ts` holds school subject enquiry options. Both routes open `RegistrationJourney.tsx`, with three interest cards: AI & Coding, School Computer Tuition and Help me choose. Shared labels live in `src/data/enquiry-interests.json`.
 
-Tuition collects the student’s actual class or international qualification/year, board, subject, optional/unknown code, examination year, optional school, topics, parent/guardian contact and preferred timings/time zone. A subject option can preselect board and subject; class/year is always supplied by the visitor. Tuition availability is confirmed after syllabus review. Founding-cohort dates are included only in AI enquiry messages.
+The journey collects individual Class 6–12, University (AI/undecided only), or Other with optional actual qualification/year. The final screen collects contact name, WhatsApp number, consent and a preference for two free in-person trial classes or future dates. Tuition asks for the school board, with CBSE, ICSE / ISC, State Board, Cambridge, IB, Other / School-specific and Not sure choices. Course details are discussed over WhatsApp. `src/data/tuition-boards.json` is shared by the journey and server validation; the previous course catalogue is retained only for schema 7 compatibility. `Contact.tsx` contains the homepage invitation; it does not duplicate the form.
 
-The download button is labelled **Download AI Programme Syllabus**. The recreated seven-page PDF covers the three AI programmes and explains that school tuition is matched separately to the student’s own syllabus. It uses “Class” throughout and preserves all 24 weekly units, proposed durations, preparation and assessment details. No manual terminology update remains.
+The download button is labelled **Download AI Programme Syllabus**. The supplied 17-page v2 PDF covers all three cohorts. AI Explorers (Class 6–8) and AI Builders (Class 9–12) have: 10 teaching months, 40 teaching weeks, 80 sessions, and respectively 100 and 120 live teaching hours. It includes three terms, the exam support block, 15-student batches, preparation, assessment, fees and terms. School computer tuition is matched separately to the student's syllabus. AI Innovators (University) has nine teaching months, 36 teaching weeks, 72 sessions of 90 minutes, 108 live hours, eight portfolio projects and 12-student batches. Its three terms follow university examinations and internships; a coding readiness check and preparation pack apply.
 
-To revise the PDF, edit `docs/syllabus/syllabus.html`, then run:
+The uploaded PDF is published unchanged; no editable source for v2 was supplied. To publish a revised PDF, replace both `NovaAI_Academy_Syllabus.pdf` and `public/downloads/NovaAI_Academy_Syllabus.pdf` with the approved document, reconcile `src/data/programmes.ts` and the download page count, then run `npm run build`. Keep the stable download URL. The build copies the public PDF into `dist/downloads/`.
+
+The older `docs/syllabus/syllabus.html` is retained for reference. `npm run syllabus:build` deliberately stops to prevent replacing v2 with the old curriculum. To render only an archival preview of that legacy source:
 
 ```sh
-npx playwright install chromium # once, if Chromium is not installed
-npm run syllabus:build
-npm run build
+npm run syllabus:build -- --legacy-preview
 ```
 
-The generator embeds the existing local fonts, checks for content overlapping page footers, and updates both canonical and public PDF copies. Review all seven rendered pages after edits; reconcile website summaries and the page count if the curriculum changes. `npm run build` copies the public PDF into `dist/downloads/` for deployment. The source HTML is an internal print template; the generated PDF is the public download.
+The preview is written to `docs/syllabus/archive/legacy-html-preview.pdf`, never to the current download. Future edits to v2 require its editable source or an updated supplied PDF.
+
+## Orientation registration
+
+The current pamphlet offer is two free in-person trial classes at Mandakini Apartments, Alaknanda, 110019, Delhi, with timings confirmed on WhatsApp. All students get free access to the academy’s in-house AI tools. School intakes are 30 places each for Class 6–8 and Class 9–12, in batches of 15. University intake is 24 places, in batches of 12. These are intake capacities, not live remaining-seat counters. Trial requests are not confirmed appointments or paid enrolment. `src/data/trial-offer.json` configures the offer and venue; `src/data/site-config.ts` contains cohort fees and capacities. The dashboard preserves older orientation records and handles new guided trial enquiries as schema 8. See [registration operations](docs/orientation-operations.md).
+
+## Registration QR code
+
+`public/downloads/NovaAI_Academy_Registration_QR.png` and `.svg` encode `https://academy.novaceptai.com/#register`. Use the SVG for print or the PNG for image editors; keep the white border and label it “Scan to register”. Generate with `scripts/generate-registration-qr.py` (Python package `qrcode[pil]`). The QR opens step 1 of the full-screen journey; it does not submit an enquiry.
+
+## Pamphlet alignment — 20 September 2026
+
+The website reflects the supplied pamphlet’s monthly fees, batch sizes, university intake, two free in-person trials, free in-house AI tools, Alaknanda venue, and owner-supplied role “Senior AI Engineer at Bounteous India”. The existing site design is preserved. The 17-page PDF’s monthly fees agree, but its previous venue and missing trial/tools offers require an updated supplied PDF; the published PDF remains unchanged.

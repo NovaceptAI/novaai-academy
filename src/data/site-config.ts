@@ -1,21 +1,18 @@
+import trialOffer from "./trial-offer.json";
+
 export const siteConfig = {
   name: "NovaAI Academy",
   wordmark: "NovaAI",
   submark: "Academy",
   parent: "NovaceptAI",
   parentUrl: "https://novaceptai.com/",
-  startDate: "2026-09-20",
-  startDateLabel: "20 September 2026",
-  location: "Mandakini Enclave, Kalkaji, New Delhi",
-  addressLocality: "New Delhi",
+  trialOffer,
+  location: trialOffer.location,
+  addressLocality: "Delhi",
   addressCountry: "IN",
-  foundingDetails: [
-    "Three student cohorts",
-    "Small evening batches",
-    "Parent orientation for school students",
-    "Limited founding-cohort capacity",
-  ],
-  shortLocation: "Mandakini Enclave, Kalkaji",
+  postalCode: "110019",
+  shortLocation: "Mandakini Apartments, Alaknanda",
+  toolsBenefit: "Every student gets our in-house AI tools for free.",
   whatsapp: "919650760614",
   displayPhone: "9650760614",
   schedule: "Small evening batch",
@@ -25,16 +22,29 @@ export const siteConfig = {
     { label: "How It Works", id: "how-it-works" },
     { label: "Projects", id: "projects" },
     { label: "About", id: "about" },
-    { label: "Contact", id: "contact" },
+    { label: "Register", id: "register" },
   ],
   social: {
     title: "NovaAI Academy by NovaceptAI | Explore. Build. Innovate.",
     description:
-      "Practical, mentor-led AI education for students from Class 8 through university. Explore responsibly, build real projects and present your ideas.",
+      "AI, coding and computer tuition for Class 6–12 and university. All boards welcome. Book 2 free in-person trial classes in Alaknanda, Delhi.",
     proposedDomain: "academy.novaceptai.com",
   },
   enquiry: {
+    classes: [
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12",
+      "University",
+      "Other",
+    ],
     categories: [
+      "Class 6",
+      "Class 7",
       "Class 8",
       "Class 9",
       "Class 10",
@@ -49,18 +59,18 @@ export const siteConfig = {
       "Comfortable with the basics",
       "Already building projects",
     ],
-    timings: [
-      "Early evening (4–6 pm)",
-      "Evening (6–8 pm)",
-      "Flexible — let’s discuss",
-    ],
   },
 };
 export const cohorts = [
   {
     id: "explorers",
+    monthlyFee: 3000,
+    intakeSeats: 30,
+    batchSize: 15,
+    topics: "AI Foundations · Coding · Computer Applications",
+    outcome: "Explore AI. Build cool projects.",
     name: "AI Explorers",
-    audience: "Class 8–10",
+    audience: "Class 6–8",
     tag: "Start with a question.",
     color: "lime",
     description:
@@ -71,8 +81,13 @@ export const cohorts = [
   },
   {
     id: "builders",
+    monthlyFee: 4000,
+    intakeSeats: 30,
+    batchSize: 15,
+    topics: "Advanced AI Projects · Coding · Computer Science",
+    outcome: "Build skills for university and beyond.",
     name: "AI Builders",
-    audience: "Class 11–12",
+    audience: "Class 9–12",
     tag: "Turn “what if” into “it works”.",
     color: "cyan",
     description:
@@ -83,6 +98,11 @@ export const cohorts = [
   },
   {
     id: "innovators",
+    monthlyFee: 5000,
+    intakeSeats: 24,
+    batchSize: 12,
+    topics: "AI Engineering · Python · Deployment",
+    outcome: "Build, evaluate and ship real AI applications.",
     name: "AI Innovators",
     audience: "University",
     tag: "Make your next big idea real.",

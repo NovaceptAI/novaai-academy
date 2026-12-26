@@ -1,0 +1,22 @@
+[Unit]
+Description=NovaAI Academy orientation registration
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+ExecStart=/usr/local/bin/node /srv/novaai-academy/server/orientation.mjs
+Environment=NODE_ENV=production
+Environment=REGISTRATION_DIR=/var/lib/novaai-academy/registrations
+StateDirectory=novaai-academy
+StateDirectoryMode=0700
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "computer-foundations",
+    "label": "Computer Foundations / Computational Thinking & AI",
+    "board": "School-specific / other",
+    "subject": "Computer Foundations",
+    "subjectCode": "",
+    "levels": ["Class 6", "Class 7", "Class 8"]
+  },
+  {
+    "id": "cbse-applications",
+    "label": "CBSE Computer Applications (165)",
+    "board": "CBSE",
+    "subject": "Computer Applications",
+    "subjectCode": "165",
+    "levels": ["Class 9", "Class 10"]
+  },
+  {
+    "id": "cbse-it",
+    "label": "CBSE Information Technology (402)",
+    "board": "CBSE",
+    "subject": "Information Technology",
+    "subjectCode": "402",
+    "levels": ["Class 9", "Class 10"]
+  },
+  {
+    "id": "cbse-ai",
+    "label": "CBSE Artificial Intelligence (417)",
+    "board": "CBSE",
+    "subject": "Artificial Intelligence",
+    "subjectCode": "417",
+    "levels": ["Class 9", "Class 10"]
+  },
+  {
+    "id": "icse-applications",
+    "label": "ICSE Computer Applications (86)",
+    "board": "ICSE / CISCE",
+    "subject": "Computer Applications",
+    "subjectCode": "86",
+    "levels": ["Class 9", "Class 10"]
+  },
+  {
+    "id": "icse-robotics-ai",
+    "label": "ICSE Robotics and Artificial Intelligence (66)",
+    "board": "ICSE / CISCE",
+    "subject": "Robotics and Artificial Intelligence",
+    "subjectCode": "66",
+    "levels": ["Class 9", "Class 10"]
+  },
+  {
+    "id": "cbse-cs",
+    "label": "CBSE Computer Science (083)",
+    "board": "CBSE",
+    "subject": "Computer Science",
+    "subjectCode": "083",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "cbse-ip",
+    "label": "CBSE Informatics Practices (065)",
+    "board": "CBSE",
+    "subject": "Informatics Practices",
+    "subjectCode": "065",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "cbse-ai-senior",
+    "label": "CBSE Artificial Intelligence (843)",
+    "board": "CBSE",
+    "subject": "Artificial Intelligence",
+    "subjectCode": "843",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "isc-cs",
+    "label": "ISC Computer Science (868)",
+    "board": "ISC / CISCE",
+    "subject": "Computer Science",
+    "subjectCode": "868",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "isc-ai",
+    "label": "ISC Artificial Intelligence (883)",
+    "board": "ISC / CISCE",
+    "subject": "Artificial Intelligence",
+    "subjectCode": "883",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "isc-robotics",
+    "label": "ISC Robotics (884)",
+    "board": "ISC / CISCE",
+    "subject": "Robotics",
+    "subjectCode": "884",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "cambridge-igcse-cs",
+    "label": "Cambridge IGCSE Computer Science (0478)",
+    "board": "Cambridge",
+    "subject": "IGCSE Computer Science",
+    "subjectCode": "0478",
+    "levels": ["Class 9", "Class 10"]
+  },
+  {
+    "id": "cambridge-igcse-ict",
+    "label": "Cambridge IGCSE ICT (0417)",
+    "board": "Cambridge",
+    "subject": "IGCSE ICT",
+    "subjectCode": "0417",
+    "levels": ["Class 9", "Class 10"]
+  },
+  {
+    "id": "cambridge-a-level",
+    "label": "Cambridge AS & A Level Computer Science (9618)",
+    "board": "Cambridge",
+    "subject": "AS & A Level Computer Science",
+    "subjectCode": "9618",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "ib-cs-sl",
+    "label": "IB Diploma Computer Science — SL",
+    "board": "IB",
+    "subject": "Computer Science — SL",
+    "subjectCode": "",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "ib-cs-hl",
+    "label": "IB Diploma Computer Science — HL",
+    "board": "IB",
+    "subject": "Computer Science — HL",
+    "subjectCode": "",
+    "levels": ["Class 11", "Class 12"]
+  },
+  {
+    "id": "other",
+    "label": "Other course",
+    "board": "School-specific / other",
+    "subject": "",
+    "subjectCode": "",
+    "levels": [
+      "Class 6",
+      "Class 7",
+      "Class 8",
+      "Class 9",
+      "Class 10",
+      "Class 11",
+      "Class 12"
+    ]
+  }
+]

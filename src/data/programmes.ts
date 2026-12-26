@@ -27,73 +27,73 @@ export interface Programme {
 export const syllabus = {
   path: "/downloads/NovaAI_Academy_Syllabus.pdf",
   filename: "NovaAI_Academy_Syllabus.pdf",
-  pages: 7,
+  pages: 17,
   heading: "See the complete learning journey.",
   description:
-    "Explore the weekly sessions, practical exercises, project outcomes, prerequisites and assessment approach for all three cohorts.",
+    "Explore the three-term learning journeys, projects, assessment and fees for AI Explorers (Class 6–8), AI Builders (Class 9–12) and AI Innovators (University), plus school exam support.",
   scopeNote:
-    "This PDF covers AI & Coding Programmes only. School computer tuition is matched separately to the student’s own syllabus.",
+    "This PDF covers all three AI programmes. School computer tuition is matched separately to the student’s own syllabus. See registration below for the current venue and free trial details.",
   statusNote:
-    "Programme durations are proposed. Final batch timings, fees and arrangements will be confirmed before enrolment.",
+    "School AI programmes span 10 teaching months across three terms, with 15 students per batch. AI Innovators spans nine teaching months on a university calendar, with 12 students per batch. See the syllabus for fees and exam support. Final batch timings are confirmed before enrolment.",
 };
 
-// The editable docs/syllabus/syllabus.html source defines the detailed weekly curriculum.
-// Homepage summaries describe the proposed plan; fees and final arrangements remain unconfirmed.
+// The supplied 17-page v2 PDF defines all three cohorts; the HTML is a legacy source.
 const details = {
   explorers: {
-    duration: "6 weeks",
-    classes: 12,
+    duration: "10 teaching months",
+    classes: 80,
     sessionsPerWeek: 2,
     sessionMinutes: 75,
-    teachingHours: 15,
+    teachingHours: 100,
     prerequisites: ["No prior coding required"],
     learningHighlights: [
-      "AI foundations, limitations and safe use",
-      "Prompting and verification",
-      "Research and creative projects",
-      "Introductory HTML/CSS using guided templates",
-      "Capstone development and presentation",
+      "Computational thinking, structured prompts and responsible AI use",
+      "Data, machine learning and how generative AI works",
+      "Train an image classifier and explain its limitations",
+      "HTML/CSS and an AI feature in a working web page",
+      "One major project, testing and a parent showcase",
     ],
     finalOutcome:
-      "A guided educational website, study resource or creative project that the student can explain and demonstrate.",
+      "A live web project with a trained model or AI feature, a report explaining its limitations, and a demonstration for parents.",
     readinessNote: null,
   },
   builders: {
-    duration: "8 weeks",
-    classes: 16,
+    duration: "10 teaching months",
+    classes: 80,
     sessionsPerWeek: 2,
     sessionMinutes: 90,
-    teachingHours: 24,
+    teachingHours: 120,
     prerequisites: ["No prior coding required"],
     learningHighlights: [
-      "Responsible AI and structured prompting",
-      "Research, spreadsheets and data interpretation",
-      "HTML, CSS and introductory JavaScript",
-      "AI-assisted coding, debugging and APIs",
-      "Capstone testing, deployment and presentation",
+      "Computational thinking, Python and prompt engineering",
+      "Interactive web tools and data dashboards",
+      "Machine learning, model evaluation and generative AI",
+      "Computer vision, text processing and API integration",
+      "Eight projects collected in a public portfolio",
     ],
     finalOutcome:
-      "A working interactive application with a demonstration and test report.",
-    readinessNote: null,
+      "A deployed capstone and a portfolio of eight projects with live links, short write-ups and documented limitations.",
+    readinessNote:
+      "No prior coding is required. A short readiness check sets the starting point.",
   },
   innovators: {
-    duration: "10 weeks",
-    classes: 20,
+    duration: "9 teaching months",
+    classes: 72,
     sessionsPerWeek: 2,
     sessionMinutes: 90,
-    teachingHours: 30,
+    teachingHours: 108,
     prerequisites: ["Basic coding readiness required"],
     learningHighlights: [
       "Problem selection and Python engineering essentials",
       "Model APIs and structured outputs",
       "Evaluation and failure analysis",
       "Document retrieval and grounded answers",
-      "Controlled workflows, deployment and project handover",
+      "Controlled workflows, deployment and eight portfolio projects",
     ],
     finalOutcome:
-      "A deployed AI application with a repository, evaluation results and documented limitations.",
+      "A deployed AI application and a public portfolio of eight projects, with evaluation results, documented limitations and a technical demonstration.",
     readinessNote:
-      "A short diagnostic checks basic coding readiness. Students needing additional foundations will receive guidance on preparation before joining.",
+      "A short diagnostic checks coding, functions, data structures and debugging. Students needing foundations complete a preparation pack before joining. The 36 teaching weeks follow university examinations and internships.",
   },
 };
 
@@ -109,6 +109,6 @@ export const programmes: Programme[] = cohorts.map((c) => ({
   modules: null,
   learningOutcomes: null,
   projectExamples: null,
-  fee: null,
+  fee: c.monthlyFee,
   reservationAmount: null,
 }));

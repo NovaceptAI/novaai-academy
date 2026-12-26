@@ -86,3 +86,17 @@ Expect HTTPS 200 and HTTP 301 to HTTPS. Confirm the browser shows a valid certif
 If HTTPS configuration validation fails, restore `academy.http.conf` to the dedicated site file, test again and reload only after validation succeeds. Other applications' configuration files should never be replaced. Keep the academy ACME location reachable for future renewals.
 
 References: [Certbot webroot and renewal documentation](https://eff-certbot.readthedocs.io/en/stable/using.html#webroot), [Let's Encrypt HTTP-01 requirements](https://letsencrypt.org/docs/challenge-types/).
+
+## Orientation registration service
+
+The online orientation form now needs the small Node service in addition to static hosting. Use `/usr/local/bin/node` (Node 22 on this server), install `deploy/novaai-orientation.service` in `/etc/systemd/system/`, then enable it with `systemctl enable --now novaai-orientation`. The unit creates a private state directory under `/var/lib/novaai-academy/`. The HTTPS Nginx configuration includes the exact `/api/orientation` proxy to loopback port 4180. Test Nginx before reload. See `docs/orientation-operations.md` for exports and WhatsApp follow-up templates.
+
+## Static asset performance and analytics
+
+The Academy HTTPS server enables gzip for CSS, JavaScript and SVG; global `gzip on` alone only compressed HTML on this server. Preserve `gzip_types` and `gzip_vary` when replacing the site configuration. Hashed assets retain their existing immutable caching. HTTP/2 was already active and was not changed.
+
+The homepage preloads its heading and body fonts. The instructor portrait uses responsive 480/960-pixel WebP files while the original PNG is retained. Copy the new image files and hashed assets before replacing `index.html`. The full PDF download remains unchanged.
+
+On 18 September 2026, the same uncached Chromium mobile simulation (390×844, 4× CPU slowdown, 200,000 bytes/sec download, 150 ms configured latency) measured core LCP at 2,700 ms before and 1,676 ms after; with the actual Analytics tag enabled, LCP was 1,892 ms. These are individual lab observations on this server, not field-user speed guarantees. JS/CSS response bodies fell from 302,710 to 90,821 bytes; the displayed portrait fell from 2,069,921 to 34,936 bytes. All 20 desktop/mobile regression tests passed.
+
+GA4 setup, exclusions, events and account settings are documented in [analytics operations](../docs/analytics.md). Never re-enable automatic outbound-link tracking: prepared WhatsApp links contain registration details. Rollback snapshots for this release are in `/var/backups/novaai-academy/analytics-performance-20260918T153744Z`.

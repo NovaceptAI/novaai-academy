@@ -9,8 +9,7 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
-import { siteConfig, stages } from "../data/site-config";
-import { WhatsAppLink } from "./Shared";
+import { cohorts, siteConfig, stages } from "../data/site-config";
 const icons = [Scan, Lightbulb, Sparkles, Code2, Workflow, ArrowUpRight];
 export function Hero() {
   const [active, setActive] = useState<number | null>(null);
@@ -24,31 +23,52 @@ export function Hero() {
             {siteConfig.parent.toUpperCase()}
           </p>
           <div className="announcement">
-            <span className="status-dot" /> FOUNDING COHORT{" "}
-            <span className="pill-divider">/</span> STARTING{" "}
-            {siteConfig.startDateLabel.toUpperCase()}
+            <span className="status-dot" />{" "}
+            {siteConfig.trialOffer.title.toUpperCase()}{" "}
+            <span className="pill-divider">/</span> IN PERSON
           </div>
-          <h1>
-            DON’T JUST
+          <h1 className="academy-headline">
+            <span className="headline-ideas">BIG IDEAS.</span>
             <br />
-            USE AI.
+            <span className="headline-fun">REAL FUN.</span>
             <br />
-            LEARN TO
-            <br />
-            <span>
-              BUILD WITH IT<span className="headline-period">.</span>
-            </span>
+            <span className="headline-future">FUTURE READY.</span>
           </h1>
           <p className="hero-description">
-            Practical, mentor-led AI and technology programmes for students from
-            Class 8 through university—designed around exploration, responsible
-            AI use and real projects.
+            <strong>AI · Coding · Computer Tuition — All Boards</strong>
+            <br />
+            For Class 6–12 and university students. Explore AI, strengthen
+            computer science foundations and build practical projects.
+          </p>
+          <p className="hero-tools-benefit">{siteConfig.toolsBenefit}</p>
+          <div className="intake-summary">
+            {cohorts.map((cohort) => (
+              <p key={cohort.id}>
+                <strong>
+                  {cohort.audience} · ₹
+                  {cohort.monthlyFee.toLocaleString("en-IN")}/month
+                </strong>
+                <span>
+                  {cohort.intakeSeats} seats · {cohort.batchSize} students per
+                  batch
+                </span>
+                <span>{cohort.topics}</span>
+                <span>{cohort.outcome}</span>
+              </p>
+            ))}
+          </div>
+          <p className="intake-note">
+            Limited first intake, across smaller batches grouped by class,
+            subject and experience. School tuition is matched to your board and
+            syllabus.
           </p>
           <div className="hero-actions">
             <a className="button button-lime" href="#cohorts">
               Explore the Cohorts <ArrowUpRight size={18} />
             </a>
-            <WhatsAppLink />
+            <a className="button button-outline" href="#register">
+              Book 2 free trial classes <ArrowUpRight size={18} />
+            </a>
           </div>
           <a className="hero-tuition-link" href="#tuition">
             Looking for school computer tuition? <ArrowUpRight size={14} />

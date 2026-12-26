@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Registrations · NovaAI Academy</title>
+    <link rel="stylesheet" href="/admin/style.css" />
+    <script type="module" src="/admin/app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">NovaAI <span>Academy</span></a>
+      <span class="private-label">Private registrations dashboard</span>
+      <button id="logout" class="secondary" hidden>Sign out</button>
+    </header>
+    <main>
+      <section id="login-panel" class="login-panel">
+        <p class="eyebrow">ACADEMY ADMIN</p>
+        <h1>Your learners.<br />All in one place.</h1>
+        <p>Sign in to view registrations and manage follow-ups.</p>
+        <form id="login-form">
+          <label
+            >Username<input
+              name="username"
+              autocomplete="username"
+              required
+              maxlength="100"
+          /></label>
+          <label
+            >Password<input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              maxlength="256"
+          /></label>
+          <button type="submit">Sign in</button>
+          <p id="login-error" role="alert"></p>
+        </form>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="heading-row">
+          <div>
+            <p class="eyebrow">MEET. EXPLORE. CREATE.</p>
+            <h1>Registrations</h1>
+            <p>
+              Keep track of enquiries, trial classes and orientation plans and
+              your next conversation.
+            </p>
+          </div>
+          <div class="actions">
+            <button id="refresh" class="secondary">Refresh</button
+            ><a class="button" href="/api/admin/registrations.csv" download
+              >Download CSV</a
+            >
+          </div>
+        </div>
+        <div id="stats" class="stats" aria-label="Registration totals"></div>
+        <div class="filters">
+          <label class="search"
+            >Search registrations<input
+              id="search"
+              type="search"
+              placeholder="Student, parent, phone, subject…"
+          /></label>
+          <label
+            >Learning route<select id="route" aria-label="Learning route">
+              <option value="">All routes</option>
+              <option value="ai">AI &amp; Coding</option>
+              <option value="tuition">School Computer Tuition</option>
+              <option value="other">Other / help me choose</option>
+            </select></label
+          >
+          <label
+            >Follow-up status<select
+              id="status-filter"
+              aria-label="Follow-up status"
+            >
+              <option value="">All statuses</option>
+              <option>New</option>
+              <option>Contacted</option>
+              <option>Enrolled</option>
+              <option>Closed</option>
+            </select></label
+          >
+        </div>
+        <div class="list-meta">
+          <p id="result-count" aria-live="polite"></p>
+          <p id="last-updated"></p>
+        </div>
+        <p id="dashboard-error" role="alert"></p>
+        <div id="records" class="records"></div>
+        <p class="footnote">
+          New submissions appear automatically every 30 seconds. WhatsApp
+          buttons open a draft for you to review and send.
+        </p>
+      </section>
+    </main>
+    <dialog id="details-dialog" aria-labelledby="detail-title">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">REGISTRATION DETAILS</p>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button
+          id="close-details"
+          class="secondary"
+          aria-label="Close registration details"
+        >
+          Close
+        </button>
+      </div>
+      <p id="detail-reference" class="reference"></p>
+      <dl id="detail-fields"></dl>
+      <form id="tracking-form">
+        <h3>Follow up</h3>
+        <label
+          >Status<select name="status" aria-label="Status">
+            <option>New</option>
+            <option>Contacted</option>
+            <option>Enrolled</option>
+            <option>Closed</option>
+          </select></label
+        >
+        <label
+          >Private notes<textarea
+            name="notes"
+            rows="4"
+            maxlength="3000"
+            placeholder="Questions to discuss, agreed class timings, next steps…"
+          ></textarea>
+        </label>
+        <p id="save-message" role="status"></p>
+        <div class="actions">
+          <button type="submit">Save follow-up</button
+          ><a
+            id="detail-whatsapp"
+            class="button secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Message on WhatsApp</a
+          >
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

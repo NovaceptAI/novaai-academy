@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "../data/site-config";
 import { Brand } from "./Shared";
-export function Header({ onJoin }: { onJoin: () => void }) {
+export function Header() {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -31,17 +31,16 @@ export function Header({ onJoin }: { onJoin: () => void }) {
           ))}
           <a
             className="mobile-cta"
-            href="#contact"
+            href="#register"
             onClick={() => {
               setOpen(false);
-              onJoin();
             }}
           >
-            Join the Founding Cohort ↗
+            Book free trials ↗
           </a>
         </nav>
-        <a className="nav-cta" href="#contact" onClick={onJoin}>
-          Join the Founding Cohort <ArrowUpRight size={15} />
+        <a className="nav-cta" href="#register">
+          Book free trials <ArrowUpRight size={15} />
         </a>
         <button
           ref={trigger}

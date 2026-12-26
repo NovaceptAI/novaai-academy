@@ -11,11 +11,13 @@ export function TuitionFields({
 }) {
   const [board, setBoard] = useState("");
   const [subject, setSubject] = useState("");
+  const [subjectCode, setSubjectCode] = useState("Not sure");
   useEffect(() => {
     const selected = tuition.options.find((x) => x.id === option);
     if (selected) {
       setBoard(selected.board);
       setSubject(selected.subject);
+      setSubjectCode(selected.subjectCode ?? "Not sure");
     }
   }, [option]);
   return (
@@ -91,7 +93,8 @@ export function TuitionFields({
           <input
             name="subjectCode"
             maxLength={60}
-            defaultValue="Not sure"
+            value={subjectCode}
+            onChange={(e) => setSubjectCode(e.target.value)}
             placeholder="Code, if known, or Not sure"
           />
         </label>
@@ -150,19 +153,6 @@ export function TuitionFields({
           enquiry. Include a parent/guardian contact number so we can discuss
           the syllabus and availability.
         </p>
-        <label className="full-width">
-          Preferred timings <span>*</span>
-          <input
-            name="tuitionTiming"
-            required
-            maxLength={200}
-            placeholder="Days, times and time zone"
-          />
-          <small>
-            Tell us your preferred days and times, including your time zone.
-            Availability will be confirmed after reviewing your syllabus.
-          </small>
-        </label>
       </div>
     </fieldset>
   );

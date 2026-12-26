@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { siteConfig } from "./src/data/site-config";
 export default defineConfig({
+  server: { proxy: { "/api": "http://127.0.0.1:4180" } },
   plugins: [
     react(),
     {
@@ -47,6 +48,7 @@ export default defineConfig({
                 streetAddress: siteConfig.shortLocation,
                 addressLocality: siteConfig.addressLocality,
                 addressCountry: siteConfig.addressCountry,
+                postalCode: siteConfig.postalCode,
               },
             }),
             injectTo: "head" as const,

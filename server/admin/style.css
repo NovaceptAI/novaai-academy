@@ -1,0 +1,401 @@
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #211a32;
+  background: #faf7f0;
+  line-height: 1.5;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+.button {
+  border: 1px solid #613bc5;
+  background: #613bc5;
+  color: white;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.secondary {
+  background: white;
+  color: #4f2bac;
+  border-color: #d4c8eb;
+}
+a {
+  color: #4f2bac;
+}
+button:hover,
+.button:hover {
+  filter: brightness(0.95);
+}
+:focus-visible {
+  outline: 3px solid #673cd0;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px clamp(20px, 5vw, 80px);
+  border-bottom: 1px solid #e8e0d4;
+  background: #fffcf7;
+}
+.brand {
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 850;
+  color: #211a32;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 450;
+}
+.private-label {
+  font-size: 13px;
+  color: #655c72;
+}
+header button {
+  margin-left: auto;
+}
+main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 40px 28px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #613bc5;
+  margin: 0 0 10px;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 0 0 14px;
+}
+h2 {
+  margin: 0;
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+h3 {
+  margin: 0 0 12px;
+}
+p {
+  color: #655c72;
+}
+.login-panel {
+  max-width: 460px;
+  margin: 5vh auto;
+  padding: 36px;
+  border: 1px solid #e6dcce;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 40px #211a3208;
+}
+.login-panel form {
+  margin-top: 26px;
+  display: grid;
+  gap: 18px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 650;
+  font-size: 14px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #c8bdd3;
+  border-radius: 10px;
+  background: white;
+  color: #211a32;
+  padding: 11px 12px;
+}
+textarea {
+  resize: vertical;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #70667b;
+  font-weight: 400;
+}
+.heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+.heading-row p:last-child {
+  margin-bottom: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 30px 0;
+}
+.stat {
+  padding: 20px 24px;
+  border: 1px solid #e0d6e9;
+  border-radius: 18px;
+  background: white;
+}
+.stat:nth-child(2) {
+  background: #eee5ff;
+}
+.stat:nth-child(3) {
+  background: #ffe9d6;
+}
+.stat:nth-child(4) {
+  background: #eaf4be;
+}
+.stat strong {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+}
+.stat span {
+  font-size: 14px;
+}
+.filters {
+  display: flex;
+  gap: 16px;
+  align-items: end;
+}
+.filters label {
+  flex: 1;
+}
+.filters .search {
+  flex: 2;
+}
+.list-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+.records {
+  display: grid;
+  gap: 14px;
+}
+.record {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  background: white;
+  border: 1px solid #e0d6e9;
+  border-radius: 18px;
+  padding: 22px;
+}
+.record h2 {
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+.record p {
+  margin: 5px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.record .actions {
+  justify-content: flex-end;
+}
+.badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 750;
+  background: #eee5ff;
+  color: #4b298d;
+}
+.badge[data-status="Enrolled"] {
+  background: #eaf4be;
+  color: #365010;
+}
+.badge[data-status="Contacted"] {
+  background: #ffe9d6;
+  color: #763b06;
+}
+.badge[data-status="Closed"] {
+  background: #eee;
+  color: #555;
+}
+.empty {
+  padding: 50px 24px;
+  text-align: center;
+  border: 1px dashed #c8bdd3;
+  border-radius: 18px;
+}
+.footnote {
+  font-size: 13px;
+  margin-top: 24px;
+}
+[role="alert"]:not(:empty) {
+  color: #a0162f;
+  background: #fff0f0;
+  border-radius: 10px;
+  padding: 12px;
+}
+dialog {
+  width: min(680px, calc(100% - 28px));
+  max-height: 90dvh;
+  padding: 28px;
+  border: 1px solid #d6c8e5;
+  border-radius: 22px;
+  color: #211a32;
+  background: #fffcf7;
+}
+dialog::backdrop {
+  background: #211a3288;
+}
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 18px;
+}
+.reference {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px 20px;
+  font-size: 14px;
+  padding: 20px 0;
+  border-top: 1px solid #e0d6e9;
+  border-bottom: 1px solid #e0d6e9;
+}
+dt {
+  color: #655c72;
+}
+dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#tracking-form {
+  display: grid;
+  gap: 16px;
+}
+#save-message {
+  margin: 0;
+  font-size: 14px;
+}
+#save-message[data-error="true"] {
+  color: #a0162f;
+}
+@media (max-width: 760px) {
+  header {
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+  }
+  .private-label {
+    order: 3;
+    width: 100%;
+  }
+  main {
+    padding: 28px 18px;
+  }
+  .heading-row {
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .stat {
+    padding: 16px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .filters .search {
+    flex-basis: 100%;
+  }
+  .filters label {
+    min-width: 140px;
+  }
+  .record {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+  }
+  .record .actions {
+    justify-content: start;
+  }
+  .list-meta {
+    flex-direction: column;
+    gap: 0;
+  }
+  .list-meta p {
+    margin: 8px 0 0;
+  }
+  .records {
+    margin-top: 16px;
+  }
+  .login-panel {
+    padding: 26px;
+    margin-top: 20px;
+  }
+  dialog {
+    padding: 20px;
+  }
+  dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  dd {
+    margin-bottom: 10px;
+  }
+  .dialog-heading button {
+    padding: 9px 12px;
+  }
+}

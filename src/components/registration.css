@@ -1,0 +1,479 @@
+.registration-journey {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #241c35;
+  background:
+    radial-gradient(ellipse at 12% 75%, #f3e7ff 0, transparent 52%),
+    radial-gradient(ellipse at 95% 20%, #f1ffd7 0, transparent 52%), #fffaf3;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.registration-journey::backdrop {
+  background: #fffaf3;
+}
+.registration-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.registration-topbar {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.registration-journey .brand {
+  color: #241c35;
+}
+.registration-close,
+.registration-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid #d7ccdf;
+  border-radius: 24px;
+  color: #4c3e60;
+  font-size: 13px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.registration-back {
+  border-color: transparent;
+  padding-left: 0;
+}
+.registration-back:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.registration-body {
+  flex: 1;
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 16px 36px 32px;
+}
+.registration-progress {
+  max-width: 480px;
+  margin: 0 auto 40px;
+}
+.registration-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.registration-progress ol {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.registration-progress li {
+  color: #675d73;
+  font-size: 12px;
+}
+.registration-progress li span {
+  display: block;
+  height: 4px;
+  background: #e1d8e9;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+.registration-progress li[aria-current] {
+  color: #6333be;
+  font-weight: 600;
+}
+.registration-progress li[aria-current] span {
+  background: #7041ce;
+}
+.registration-progress li[data-complete="true"] span {
+  background: #849e39;
+}
+.registration-panel {
+  animation: registration-enter 220ms ease-out both;
+  text-align: center;
+}
+.registration-panel[data-direction="back"] {
+  --registration-offset: -18px;
+}
+.registration-kicker {
+  color: #66547b;
+  margin-bottom: 18px;
+}
+.registration-panel h1 {
+  font:
+    600 clamp(28px, 4vw, 44px)/1.16 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -1.4px;
+  max-width: 760px;
+  margin: 0 auto;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+.registration-description {
+  font-size: 15px;
+  color: #64556f;
+  line-height: 1.7;
+  margin: 18px auto 32px;
+  max-width: 560px;
+}
+.registration-choices {
+  display: grid;
+  gap: 16px;
+}
+.interest-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.interest-choices .registration-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.registration-choice {
+  border: 1px solid #dcd3e7;
+  border-radius: 18px;
+  background: #ffffffdf;
+  color: #241c35;
+  padding: 28px 24px;
+  min-width: 0;
+  text-align: left;
+  box-shadow: 0 9px 25px #39284e06;
+  cursor: pointer;
+  transition:
+    border-color 150ms,
+    background 150ms,
+    transform 150ms;
+}
+.registration-choice:hover,
+.registration-choice[aria-pressed="true"] {
+  border-color: #7041ce;
+  background: #f4edff;
+}
+.registration-choice:hover {
+  transform: translateY(-2px);
+}
+.registration-choice > svg:first-child {
+  color: #6636c4;
+}
+.registration-choice strong {
+  display: block;
+  font:
+    600 23px/1.2 "Space Grotesk",
+    sans-serif;
+  margin: 22px 0 12px;
+}
+.registration-choice span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #64556f;
+}
+.registration-choice .choice-arrow {
+  margin-top: auto;
+  padding-top: 28px;
+  box-sizing: content-box;
+  color: #6636c4;
+}
+.class-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 800px;
+  margin: 0 auto;
+}
+.class-choices .registration-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 22px;
+  font-weight: 600;
+  font-size: 17px;
+}
+.registration-contact,
+.registration-other {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+}
+.registration-contact {
+  margin-top: 32px;
+}
+.registration-other {
+  margin-top: 24px;
+}
+.registration-other > .button {
+  margin-top: 18px;
+}
+.registration-summary {
+  padding: 13px 16px;
+  margin-bottom: 24px;
+  background: #ede4ff;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.registration-summary > span {
+  padding: 0 10px;
+}
+.registration-contact fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.registration-contact label,
+.registration-other label {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.registration-contact input:not([type="checkbox"]),
+.registration-other input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 8px 0 20px;
+  padding: 13px 16px;
+  border: 1px solid #d4c9df;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #fff;
+  color: #241c35;
+}
+.registration-contact input::placeholder,
+.registration-other input::placeholder {
+  color: #726a79;
+}
+.registration-offer {
+  border-left: 3px solid #7041ce;
+  padding: 3px 0 3px 16px;
+  margin: 24px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.registration-offer p {
+  color: #64556f;
+  margin-top: 6px;
+}
+.registration-offer p:has(svg) {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.registration-offer svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.registration-contact .registration-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 400;
+  font-size: 12px;
+  margin: 18px 0;
+}
+.registration-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #6636c4;
+  margin-top: 1px;
+}
+.registration-submit {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.registration-journey .button-lime {
+  background: #d8ff54;
+  color: #231a32;
+  border: 1px solid #bed941;
+}
+.registration-journey button:disabled {
+  cursor: default;
+}
+.registration-note {
+  color: #6d6176;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 16px 0;
+}
+.registration-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  border-top: 1px solid #e6dfee;
+  background: #fffaf3f5;
+  color: #64556f;
+  font-size: 13px;
+}
+.registration-whatsapp {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: #442177;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.registration-confirmation {
+  max-width: 650px;
+  margin: 50px auto;
+}
+.registration-success-icon {
+  display: inline-flex;
+  padding: 18px;
+  border-radius: 50%;
+  background: #d8ff54;
+  margin-bottom: 28px;
+}
+.registration-invitation {
+  padding: 36px;
+  background: #fcfdf9;
+  border: 1px solid #dce1d1;
+}
+.registration-invitation h3 {
+  font-size: 28px;
+  margin: 20px 0;
+}
+.registration-invitation > p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.registration-invitation .button {
+  margin-top: 24px;
+}
+.registration-invitation .text-link {
+  display: flex;
+  margin-top: 22px;
+}
+@keyframes registration-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--registration-offset, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (max-width: 760px) {
+  .registration-topbar {
+    padding: 20px;
+  }
+  .registration-topbar .brand-mark {
+    font-size: 28px;
+  }
+  .registration-topbar .brand {
+    font-size: 20px;
+    gap: 10px;
+  }
+  .registration-topbar .brand-sub {
+    font-size: 7px;
+  }
+  .registration-body {
+    padding: 4px 20px 20px;
+  }
+  .registration-progress {
+    margin-bottom: 28px;
+  }
+  .interest-choices,
+  .class-choices {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .registration-choice {
+    padding: 20px;
+  }
+  .interest-choices .registration-choice {
+    display: grid;
+    grid-template-columns: 28px 1fr 20px;
+    gap: 8px 14px;
+    align-items: center;
+  }
+  .registration-choice strong {
+    margin: 0;
+    font-size: 21px;
+  }
+  .interest-choices .registration-choice span {
+    grid-column: 2 / 3;
+  }
+  .registration-choice .choice-arrow {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    margin: 0;
+    padding: 0;
+  }
+  .class-choices .registration-choice {
+    min-height: 60px;
+    padding: 16px 20px;
+  }
+  .registration-description {
+    margin: 14px auto 24px;
+    font-size: 14px;
+  }
+  .registration-close {
+    padding: 8px 12px;
+  }
+  .registration-invitation {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .registration-panel {
+    animation: none;
+  }
+  .registration-choice {
+    transition: none;
+  }
+  .registration-choice:hover {
+    transform: none;
+  }
+}
+
+.board-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 800px;
+  margin: 0 auto;
+}
+.board-choices .registration-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.board-choices svg {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .board-choices {
+    grid-template-columns: 1fr;
+  }
+}

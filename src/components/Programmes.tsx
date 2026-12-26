@@ -3,11 +3,7 @@ import { programmes, syllabus } from "../data/programmes";
 import { learningRoutes } from "../data/tuition";
 import { SectionLabel } from "./Shared";
 
-export function Programmes({
-  onEnquire,
-}: {
-  onEnquire: (programme?: string) => void;
-}) {
+export function Programmes() {
   return (
     <section className="section programme-section" id="programmes">
       <div className="container">
@@ -33,7 +29,7 @@ export function Programmes({
                   <small>{p.level}</small>
                 </span>
                 <span className="programme-status eyebrow">
-                  PROPOSED / {p.duration.toUpperCase()} · {p.classes} CLASSES
+                  {p.duration.toUpperCase()} · {p.classes} CLASSES
                 </span>
                 <Plus size={22} />
               </summary>
@@ -41,12 +37,13 @@ export function Programmes({
                 <p className="programme-description">{p.summary}</p>
                 <div className="programme-detail-grid">
                   <div>
-                    <h3 className="eyebrow">Proposed format</h3>
+                    <h3 className="eyebrow">Programme format</h3>
                     <ul className="programme-format">
                       {[
                         `${p.duration} · ${p.classes} classes`,
                         `${p.sessionsPerWeek === 2 ? "Two" : p.sessionsPerWeek} ${p.sessionMinutes}-minute sessions per week`,
                         `${p.teachingHours} live teaching hours`,
+                        `₹${p.fee?.toLocaleString("en-IN")}/month`,
                         ...p.prerequisites,
                       ].map((item) => (
                         <li key={item}>
@@ -80,11 +77,7 @@ export function Programmes({
                 {p.readinessNote && (
                   <p className="programme-readiness">{p.readinessNote}</p>
                 )}
-                <a
-                  href="#contact"
-                  className="text-link"
-                  onClick={() => onEnquire(p.name)}
-                >
+                <a href="#register" className="text-link">
                   Enquire about {p.name}
                   <ArrowUpRight size={17} />
                 </a>
@@ -111,13 +104,9 @@ export function Programmes({
               <Download size={18} />
             </a>
             <span className="eyebrow" id="syllabus-format">
-              PDF · {syllabus.pages} pages · All three AI cohorts
+              PDF · {syllabus.pages} pages · Class 6–12 &amp; University
             </span>
-            <a
-              href="#contact"
-              className="text-link"
-              onClick={() => onEnquire()}
-            >
+            <a href="#register" className="text-link">
               Ask About Your Cohort
               <ArrowUpRight size={16} />
             </a>
