@@ -6,6 +6,7 @@ export const siteConfig = {
   submark: "Academy",
   parent: "NovaceptAI",
   parentUrl: "https://novaceptai.com/",
+  url: "https://academy.novaceptai.com/",
   trialOffer,
   location: trialOffer.location,
   addressLocality: "Delhi",
@@ -13,6 +14,9 @@ export const siteConfig = {
   postalCode: "110019",
   shortLocation: "Mandakini Apartments, Alaknanda",
   toolsBenefit: "Every student gets our in-house AI tools for free.",
+  // Use beside the company programme, which does not include this benefit.
+  toolsBenefitScoped:
+    "Student programmes: every student gets our in-house AI tools for free.",
   whatsapp: "919650760614",
   displayPhone: "9650760614",
   schedule: "Small evening batch",
@@ -25,10 +29,9 @@ export const siteConfig = {
     { label: "Register", id: "register" },
   ],
   social: {
-    title: "NovaAI Academy by NovaceptAI | Explore. Build. Innovate.",
+    title: "NovaAI Academy by NovaceptAI | AI for Students & Companies",
     description:
-      "AI, coding and computer tuition for Class 6–12 and university. All boards welcome. Book 2 free in-person trial classes in Alaknanda, Delhi.",
-    proposedDomain: "academy.novaceptai.com",
+      "AI, coding and computer tuition for Class 6–12 and university in Alaknanda, Delhi, with 2 free trial classes. Practical AI training for companies.",
   },
   enquiry: {
     classes: [

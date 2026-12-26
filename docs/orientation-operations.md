@@ -30,6 +30,14 @@ Schema **7** requires `courseId` for tuition and `courseName` for the Other cour
 
 The tuition flow is now **Interest → Class → Board → Contact**. The required board choices are shared in `src/data/tuition-boards.json`: CBSE, ICSE / ISC, State Board, Cambridge, IB, Other / School-specific and Not sure. All choices advance directly to contact; no course or subject question is shown. The chosen board is retained through Back and class changes and included only for tuition enquiries. The dashboard, CSV and manual WhatsApp reply show it. Schemas 1–7 remain supported for older open forms and records; existing course information is preserved.
 
+## Company training enquiries — schema 9
+
+**Training for my company** follows **Interest → Company → Contact**. "Request a quote" links open `#register-company`, which starts at the company step. It collects company name, team size, Online / At our office, what the team wants to learn, then name, work email, WhatsApp number and a company-specific consent. Switching between a company and a student interest clears the consent tick because the wording differs.
+
+It posts to the same `/api/orientation` endpoint with `schemaVersion: "9"` and `route: "company"`. Records are saved with `enquiryType: "company"` and have no class, attendance, trial or venue fields. The dashboard has a company filter; details, search, both CSV exports and the prepared WhatsApp reply use the company details and never mention trial classes. The label, location choices and WhatsApp text are shared in `src/data/company-enquiry.json`. Keep the company route out of `enquiry-interests.json`: schemas 6–8 accept every route in that file as a student trial enquiry.
+
+Deploy order: update the server files and restart `novaai-orientation` first, then publish the website. An older server rejects schema 9, so company enquiries would fail until it is restarted.
+
 ## Dashboard timeout / JSON error investigation — 24 September 2026
 
 Nginx logged an upstream timeout for `/api/admin/registrations` at 10:02:06 UTC. Both saved registration files parsed successfully; no damaged JSON was found. At investigation time the service was active and unauthenticated loopback/HTTPS requests returned their expected 401 responses in under 50 ms. The cause of the transient upstream stall is not established by those logs.

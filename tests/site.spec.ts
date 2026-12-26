@@ -10,8 +10,13 @@ test("navigation, programme cards, orbit and journey work", async ({
   const targets = await page
     .locator('a[href^="#"]')
     .evaluateAll((els) => els.map((e) => e.getAttribute("href")!.slice(1)));
+  // #register-company opens the registration dialog at its company step.
   for (const target of targets)
-    await expect(page.locator(`[id="${target}"]`)).toHaveCount(1);
+    await expect(
+      page.locator(
+        `[id="${target === "register-company" ? "register" : target}"]`,
+      ),
+    ).toHaveCount(1);
   if (isMobile) {
     await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("navigation")).toBeVisible();
@@ -140,13 +145,13 @@ test("pamphlet fees, intake, trial offer and address match across the site", asy
     await expect(page.locator(".cohort-card").nth(index)).toContainText(fee);
   }
   await expect(page.locator(".hero-tools-benefit")).toHaveText(
-    "Every student gets our in-house AI tools for free.",
+    "Student programmes: every student gets our in-house AI tools for free.",
   );
   await expect(page.locator(".announcement")).toContainText(
     "2 FREE TRIAL CLASSES",
   );
   await expect(page.locator(".instructor-role")).toHaveText(
-    "Senior AI Engineer at Bounteous India",
+    "Technical Manager at Bounteous x Accolite",
   );
   const body = await page.locator("body").innerText();
   expect(body).not.toMatch(

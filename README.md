@@ -24,17 +24,21 @@ npm run preview
 
 ## Content and structure
 
-- `src/data/site-config.ts`: business identity, parent-company link, start date, contact details, cohorts, audience ranges, programme summaries, navigation, enquiry options and social metadata. The proposed domain is documentation only; it is not advertised as an active canonical URL.
+- `src/data/site-config.ts`: business identity, parent-company link, start date, contact details, cohorts, audience ranges, programme summaries, navigation, enquiry options and social metadata. `siteConfig.url` is the canonical address used by the metadata and structured data.
 - `src/data/programmes.ts`: proposed formats, session counts and lengths, teaching hours, prerequisites, learning highlights, final outcomes, readiness note and syllabus download metadata. Monthly programme fees are ₹3,000 / ₹4,000 / ₹5,000, from the supplied syllabus and updated pamphlet; reservation amounts remain `null`. Detailed weekly content stays in the PDF, rather than being duplicated on the homepage.
 - `docs/syllabus/syllabus.html`: legacy editable source for the earlier seven-page edition; it does not generate the current v2 syllabus.
 - `public/downloads/NovaAI_Academy_Syllabus.pdf`: current 17-page download, byte-identical to `NovaAI_Academy_Syllabus.pdf` at the repository root and the supplied `public/NovaAI_Academy_Syllabus_v2 (2).pdf`. Earlier editions are retained in `docs/syllabus/archive/`.
 - `src/components/`: reusable Header, Hero, Cohorts, Philosophy, Learning, Programmes, BuildLab, Confidence, About, FoundingCohort, Contact, Footer and shared brand/WhatsApp elements. The build lab renders with the page to keep direct registration anchors stable. Cohort IDs provide stable deep links and can support future programme routes.
 - `src/styles.css`: visual system, responsive layouts, focus treatment and reduced-motion overrides.
-- `vite.config.ts`: build-time SEO/social metadata and factual EducationalOrganization JSON-LD sourced from the central configuration.
+- `src/data/company.ts`: the AI for Teams company programme (per-session prices, formats and notes). It is separate from the student cohorts so monthly fees, seats, trials and the free-tools benefit never apply to it.
+- `src/data/structured-data.ts`: LocalBusiness / EducationalOrganization JSON-LD, using only facts shown on the page.
+- `vite.config.ts`: build-time canonical link and SEO/social metadata sourced from the central configuration.
+- `scripts/prerender.mjs`: runs at the end of `npm run build` and puts the page's full text into `dist/index.html`; the browser then hydrates it. Anything rendered on first load must be the same in Node and the browser: read the URL, date or window size in an effect.
+- `public/robots.txt`, `public/sitemap.xml`: search engine files. Add new public pages to the sitemap.
 - `public/favicon.svg`: academy monogram.
 - `tests/`: browser interaction tests and visual/accessibility audit.
 
-The full-screen journey at `#register` asks for interest, then class, then name/WhatsApp number and parent/adult consent. School Computer Tuition adds a required board step between class and contact. It saves through the existing registration service as schema 8, preserving older versions. Older `#orientation` and `#contact` links open the same dialog. Answers remain in memory until consent and submission; Back preserves them and Close clears them. Trial requests are enquiries, not confirmed appointments. Follow-up is manual.
+The full-screen journey at `#register` asks for interest, then class, then name/WhatsApp number and parent/adult consent. School Computer Tuition adds a required board step between class and contact. It saves through the existing registration service as schema 8, preserving older versions. Older `#orientation` and `#contact` links open the same dialog. `#register-company` opens it at the company step (Interest → Company → Contact, schema 9). Answers remain in memory until consent and submission; Back preserves them and Close clears them. Trial requests are enquiries, not confirmed appointments. Follow-up is manual.
 
 ## Browser verification
 
@@ -44,7 +48,7 @@ npm test
 npm run audit:visual
 ```
 
-The tests cover desktop and mobile navigation, all internal anchor targets, three cohort panels, learning interactions, form validation, message structure, all WhatsApp destinations, reduced motion and overflow at 320, 375, 390, 768, 1024 and 1440px. They also verify all interests/classes, University eligibility, international qualifications/numbers, Back/Close/QR entry, failed-save recovery and that the downloadable PDF has the correct MIME type and is byte-identical to the current canonical PDF. The isolated server/dashboard scripts cover schema compatibility, durable records and CSV export; the analytics script checks that only safe category/step events are recorded. The audit checks WCAG A/AA rules with axe and saves full-page desktop/mobile screenshots to ignored `artifacts/`. Run the dev server on port 4173 before the visual audit; the test suite starts its own server if needed. Automated checks supplement visual review and do not guarantee accessibility in every assistive technology.
+The tests cover desktop and mobile navigation, all internal anchor targets, three cohort panels, learning interactions, form validation, message structure, all WhatsApp destinations, reduced motion and overflow at 320, 375, 390, 768, 1024 and 1440px. They also verify all interests/classes, University eligibility, international qualifications/numbers, Back/Close/QR entry, failed-save recovery and that the downloadable PDF has the correct MIME type and is byte-identical to the current canonical PDF. The isolated server/dashboard scripts cover schema compatibility, durable records and CSV export; the analytics script checks that only safe category/step events are recorded. After a build, `node scripts/test-prerender.mjs` checks the text and metadata search engines receive and that the browser reuses that markup. The audit checks WCAG A/AA rules with axe and saves full-page desktop/mobile screenshots to ignored `artifacts/`. Run the dev server on port 4173 before the visual audit; the test suite starts its own server if needed. Automated checks supplement visual review and do not guarantee accessibility in every assistive technology.
 
 ```sh
 npm run format

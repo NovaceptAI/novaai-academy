@@ -18,6 +18,7 @@ const route = (row) =>
     : row.interest === "AI & Coding Programmes"
       ? "ai"
       : "other");
+const isCompany = (row) => row.enquiryType === "company";
 const routeName = (row) =>
   route(row) === "ai"
     ? "AI & Coding"
@@ -98,8 +99,9 @@ async function api(url, options = {}) {
 function whatsapp(row) {
   const phone = String(row.phone || "").replace(/^\+/, "");
   if (!/^[1-9][0-9]{9,14}$/.test(phone)) return null;
-  const message =
-    row.schemaVersion >= 5
+  const message = isCompany(row)
+    ? `Hello ${row.contact}, thank you for your NovaAI Academy enquiry about AI training for ${row.company}. I’m Novneet. I’ll share a quote for your team here. Please reply with questions or to stop updates.`
+    : row.schemaVersion >= 5
       ? `Hello ${row.contact}, thank you for your NovaAI Academy enquiry${row.schemaVersion >= 6 ? ` about ${row.interest}${row.course || row.board ? ` — ${row.course || row.board}` : ""}` : ""} for ${row.qualificationYear || row.level}. I’m Novneet. ${row.trialClasses === 2 ? `I’ll confirm timings for your 2 free in-person trial classes at ${row.venue}.` : "I’ll share future dates for the free in-person trial classes."} Please reply with questions or to stop updates.`
       : row.schemaVersion === 4
         ? `Hello ${row.contact}, thank you for your enquiry about NovaAI Academy for ${row.level}. I’m Novneet. ${row.attendance === "Yes — next orientation" ? "I’ll confirm the orientation timing and address here." : "I’ll share future orientation dates here."} We can discuss the right class and next steps on WhatsApp. Please reply if you have questions or would like to stop updates.`
@@ -113,6 +115,10 @@ function openDetails(row) {
     `Registered ${date(row.registeredAt)} · Reference: ${row.reference}`;
   const fields = [
     ["Learning route", routeName(row)],
+    ["Company", row.company],
+    ["Team size", row.teamSize],
+    ["Training location", row.trainingMode],
+    ["What they want to learn", row.trainingGoals],
     ["Programme", row.programme],
     ["Course", row.course],
     ["Class / qualification / year", row.level],
@@ -131,6 +137,7 @@ function openDetails(row) {
     ],
     ["Registering as", row.registrant],
     ["Contact name", row.contact],
+    ["Email", row.email],
     ["Phone", row.phone],
     ["Topics / questions", row.questions],
     [
@@ -142,7 +149,7 @@ function openDetails(row) {
     ["Trial offer", row.offer],
     [
       "Trial classes requested",
-      row.schemaVersion >= 5 ? String(row.trialClasses) : "",
+      row.schemaVersion >= 5 && !isCompany(row) ? String(row.trialClasses) : "",
     ],
     ["Delivery", row.deliveryMode],
     ["Venue", row.venue],
@@ -208,6 +215,9 @@ function render() {
         row.student,
         row.contact,
         row.phone,
+        row.company,
+        row.email,
+        row.trainingGoals,
         row.level,
         row.qualificationYear,
         row.interest,
@@ -238,7 +248,7 @@ function render() {
         element("h2", row.student || row.contact),
         element(
           "p",
-          [row.level, row.qualificationYear, row.board]
+          [row.company, row.level, row.qualificationYear, row.board]
             .filter(Boolean)
             .join(" · "),
         ),
@@ -255,7 +265,9 @@ function render() {
         element("p", row.phone),
         element(
           "p",
-          `${row.schemaVersion >= 5 ? "Trial classes" : "Orientation"}: ${row.attendance || "Not recorded"}`,
+          isCompany(row)
+            ? `Training: ${row.trainingMode} · Team size: ${row.teamSize}`
+            : `${row.schemaVersion >= 5 ? "Trial classes" : "Orientation"}: ${row.attendance || "Not recorded"}`,
         ),
         element("p", date(row.registeredAt)),
       );

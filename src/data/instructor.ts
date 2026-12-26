@@ -7,7 +7,7 @@ export const instructor = {
   photoSrcSet:
     "/images/novneet-patnaik-480.webp 480w, /images/novneet-patnaik-960.webp 960w",
   linkedin: "https://www.linkedin.com/in/novneetpatnaik/",
-  role: "Senior AI Engineer at Bounteous India",
+  role: "Technical Manager at Bounteous x Accolite",
   introduction:
     "I build AI tools for learning and creativity—from video creation to NovaStudy. At NovaAI Academy, I bring that experience into the classroom: explore an idea, try it out, build something useful and explain how it works.",
   credentials: [
@@ -23,7 +23,7 @@ export const instructor = {
       title: "Applied AI",
       detail: "Text-to-video and creative technology projects",
     },
-    { title: "8+ years", detail: "Software development and tool building" },
+    { title: "10 years", detail: "Aerospace, software and AI" },
   ],
   projects: [
     {

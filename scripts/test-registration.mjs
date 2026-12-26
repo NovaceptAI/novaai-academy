@@ -457,6 +457,53 @@ try {
     );
     assert.equal(saved.board, undefined);
   }
+  const company = {
+    schemaVersion: "9",
+    route: "company",
+    company: "Example Company",
+    teamSize: "12",
+    trainingMode: "At our office",
+    trainingGoals: "Prompts\nAutomating reports",
+    contact: "Test Manager",
+    email: "manager@example.com",
+    phone: "919999999999",
+    consent: "yes",
+  };
+  for (const invalid of [
+    { route: "ai" },
+    { company: " " },
+    { company: "bad\u0000name" },
+    { teamSize: "0" },
+    { teamSize: 12 },
+    { teamSize: "many" },
+    { trainingMode: "Elsewhere" },
+    { trainingGoals: "" },
+    { trainingGoals: "x".repeat(1501) },
+    { email: "not-an-email" },
+    { email: undefined },
+    { phone: "bad" },
+    { consent: "no" },
+  ])
+    assert.equal((await post6({ ...company, ...invalid })).status, 400);
+  // The company route must not be accepted as a student trial enquiry.
+  assert.equal((await post6({ ...withBoard, route: "company" })).status, 400);
+  const companyResponse = await post6({
+    ...company,
+    trialClasses: 2,
+    level: "Class 6",
+  });
+  assert.equal(companyResponse.status, 201);
+  const companyRef = (await companyResponse.json()).reference;
+  const savedCompany = JSON.parse(
+    await readFile(path.join(dir, `${companyRef}.json`), "utf8"),
+  );
+  assert.equal(savedCompany.schemaVersion, 9);
+  assert.equal(savedCompany.enquiryType, "company");
+  assert.equal(savedCompany.interest, "Training for my company");
+  assert.equal(savedCompany.trainingGoals, company.trainingGoals);
+  assert.equal(savedCompany.email, company.email);
+  for (const key of ["trialClasses", "offer", "venue", "level", "attendance"])
+    assert.equal(savedCompany[key], undefined);
   const guidedCsv = execFileSync(
     process.execPath,
     ["scripts/export-registrations.mjs"],
@@ -468,6 +515,8 @@ try {
   assert.ok(guidedCsv.includes("CBSE%20Artificial%20Intelligence%20(843)"));
   assert.ok(guidedCsv.includes("Help me choose"));
   assert.ok(guidedCsv.includes("State Board"));
+  assert.ok(guidedCsv.includes("manager@example.com"));
+  assert.ok(guidedCsv.includes("AI%20training%20for%20Example%20Company"));
   assert.ok(!guidedCsv.includes("undefined"));
   console.log(
     "PASS: durable save, input validation, consent, origin checks, rate limit and no public listing.",

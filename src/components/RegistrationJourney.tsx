@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Building2,
   Check,
   Code2,
   Compass,
@@ -17,7 +18,9 @@ import {
 } from "lucide-react";
 import { Brand, WhatsAppLink } from "./Shared";
 import { siteConfig } from "../data/site-config";
-import interests from "../data/enquiry-interests.json";
+import studentInterests from "../data/enquiry-interests.json";
+import companyEnquiry from "../data/company-enquiry.json";
+import { companyProgramme } from "../data/company";
 import tuitionBoards from "../data/tuition-boards.json";
 import {
   trackEnquiryStart,
@@ -26,12 +29,15 @@ import {
 } from "../lib/analytics";
 import "./registration.css";
 
+const interests = { ...studentInterests, company: companyEnquiry.label };
 type Interest = keyof typeof interests;
-type Step = "interest" | "class" | "board" | "contact";
+type Step = "interest" | "class" | "board" | "company" | "contact";
 const journeySteps = (interest: string): Step[] =>
   interest === "tuition"
     ? ["interest", "class", "board", "contact"]
-    : ["interest", "class", "contact"];
+    : interest === "company"
+      ? ["interest", "company", "contact"]
+      : ["interest", "class", "contact"];
 const choices = [
   {
     id: "ai",
@@ -49,15 +55,21 @@ const choices = [
     icon: Compass,
     description: "Tell us where you are. We’ll find a starting point together.",
   },
+  {
+    id: "company",
+    icon: Building2,
+    description: companyProgramme.description,
+  },
 ] as const;
 
 export function RegistrationJourney({
-  open,
+  audience,
   onClose,
 }: {
-  open: boolean;
+  audience: "student" | "company" | null;
   onClose: () => void;
 }) {
+  const open = audience !== null;
   const dialog = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const element = dialog.current;
@@ -81,18 +93,38 @@ export function RegistrationJourney({
         onClose();
       }}
     >
-      {open && <JourneySteps onClose={onClose} />}
+      {open && (
+        <JourneySteps
+          key={audience}
+          company={audience === "company"}
+          onClose={onClose}
+        />
+      )}
     </dialog>
   );
 }
 
-function JourneySteps({ onClose }: { onClose: () => void }) {
-  const [step, setStep] = useState<Step>("interest");
+function JourneySteps({
+  company,
+  onClose,
+}: {
+  company: boolean;
+  onClose: () => void;
+}) {
+  // "Request a quote" links skip the interest question.
+  const [step, setStep] = useState<Step>(company ? "company" : "interest");
   const [direction, setDirection] = useState("forward");
-  const [interest, setInterest] = useState<Interest | "">("");
+  const [interest, setInterest] = useState<Interest | "">(
+    company ? "company" : "",
+  );
   const [level, setLevel] = useState("");
   const [qualificationYear, setQualificationYear] = useState("");
   const [board, setBoard] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [teamSize, setTeamSize] = useState("");
+  const [trainingMode, setTrainingMode] = useState("");
+  const [trainingGoals, setTrainingGoals] = useState("");
+  const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
@@ -109,8 +141,12 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
     if (!started.current) {
       started.current = true;
       trackEnquiryStart();
+      if (company) {
+        completed.current.add("company:interest");
+        trackEnquiryStep(1, "company");
+      }
     }
-  }, []);
+  }, [company]);
   useEffect(() => {
     heading.current
       ?.closest("dialog")
@@ -120,6 +156,7 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
 
   const steps = journeySteps(interest);
   const stepIndex = steps.indexOf(step);
+  const isCompany = interest === "company";
   function completeStep(value: Step, selectedInterest: Interest) {
     const key = `${selectedInterest}:${value}`;
     if (completed.current.has(key)) return;
@@ -137,8 +174,10 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
   function chooseInterest(value: Interest) {
     setInterest(value);
     if (value === "tuition" && level === "University") setLevel("");
+    // Companies and students agree to different wording, so ask again.
+    if ((value === "company") !== (interest === "company")) setConsent(false);
     completeStep("interest", value);
-    move("class");
+    move(value === "company" ? "company" : "class");
   }
   function chooseLevel(value: string) {
     setLevel(value);
@@ -154,9 +193,19 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
     completeStep("board", "tuition");
     move("contact");
   }
+  function saveCompanyDetails(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!trainingGoals.trim()) {
+      setError("Please tell us what your team wants to learn.");
+      return;
+    }
+    completeStep("company", "company");
+    move("contact");
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting.current || saved || !interest || !level || !consent) return;
+    if (submitting.current || saved || !interest || !consent) return;
+    if (!isCompany && !level) return;
     if (interest === "tuition" && !tuitionBoards.includes(board)) {
       move("board");
       return;
@@ -179,17 +228,33 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          schemaVersion: "8",
-          route: interest,
-          ...(interest === "tuition" ? { board } : {}),
-          level,
-          qualificationYear: level === "Other" ? qualificationYear.trim() : "",
-          contact: name.trim(),
-          phone: normalizedPhone,
-          consent: "yes",
-          attendance: siteConfig.trialOffer.selectedPreference,
-        }),
+        body: JSON.stringify(
+          isCompany
+            ? {
+                schemaVersion: "9",
+                route: "company",
+                company: companyName.trim(),
+                teamSize: teamSize.trim(),
+                trainingMode,
+                trainingGoals: trainingGoals.trim(),
+                contact: name.trim(),
+                email: email.trim(),
+                phone: normalizedPhone,
+                consent: "yes",
+              }
+            : {
+                schemaVersion: "8",
+                route: interest,
+                ...(interest === "tuition" ? { board } : {}),
+                level,
+                qualificationYear:
+                  level === "Other" ? qualificationYear.trim() : "",
+                contact: name.trim(),
+                phone: normalizedPhone,
+                consent: "yes",
+                attendance: siteConfig.trialOffer.selectedPreference,
+              },
+        ),
       });
       if (!response.ok)
         throw new Error(
@@ -229,7 +294,11 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
         ? "Which class is the student in?"
         : step === "board"
           ? "Which board does the student follow?"
-          : "Let’s arrange your free trial classes.";
+          : step === "company"
+            ? "Tell us about your team."
+            : isCompany
+              ? "Where should we send your quote?"
+              : "Let’s arrange your free trial classes.";
   return (
     <div className="registration-shell">
       <div className="registration-topbar">
@@ -290,12 +359,16 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
                 Thanks, {name.trim()}. Your enquiry is saved.
               </h1>
               <p className="registration-description">
-                I’ll message you on WhatsApp to arrange the timing and address.
+                {isCompany
+                  ? `I’ll get in touch on WhatsApp or email with a quote for ${companyName.trim()}.`
+                  : "I’ll message you on WhatsApp to arrange the timing and address."}
               </p>
-              <p className="registration-note">
-                Your enquiry is received. Trial timings will be confirmed with
-                you personally.
-              </p>
+              {!isCompany && (
+                <p className="registration-note">
+                  Your enquiry is received. Trial timings will be confirmed with
+                  you personally.
+                </p>
+              )}
               <button
                 type="button"
                 className="button button-lime"
@@ -307,7 +380,9 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
           ) : (
             <>
               <p className="eyebrow registration-kicker">
-                YOUR NEXT CHAPTER STARTS HERE
+                {isCompany && step !== "interest"
+                  ? companyProgramme.name.toUpperCase()
+                  : "YOUR NEXT CHAPTER STARTS HERE"}
               </p>
               <h1 id="registration-heading" ref={heading} tabIndex={-1}>
                 {title}
@@ -318,7 +393,9 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
                     ? "A new skill, a school subject, or something you’re curious about."
                     : step === "class"
                       ? "We’ll help find the right starting point for you."
-                      : "Select your school board."}
+                      : step === "company"
+                        ? "A few details help us suggest the right session."
+                        : "Select your school board."}
                 </p>
               )}
               {step === "interest" && (
@@ -420,13 +497,110 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
                   ))}
                 </div>
               )}
+              {step === "company" && (
+                <form
+                  className="registration-company"
+                  onSubmit={saveCompanyDetails}
+                >
+                  <label htmlFor="company-name">
+                    Company name <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="company-name"
+                    name="company"
+                    autoComplete="organization"
+                    required
+                    maxLength={150}
+                    pattern=".*\S.*"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder="Company name"
+                  />
+                  <label htmlFor="team-size">
+                    Team size <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="team-size"
+                    name="teamSize"
+                    type="number"
+                    inputMode="numeric"
+                    required
+                    min={1}
+                    max={9999}
+                    step={1}
+                    value={teamSize}
+                    onChange={(e) => setTeamSize(e.target.value)}
+                    placeholder="Number of people to train"
+                  />
+                  <fieldset>
+                    <legend>
+                      Where would you like the training?{" "}
+                      <span aria-hidden="true">*</span>
+                    </legend>
+                    <div className="registration-modes">
+                      {companyEnquiry.modes.map((mode) => (
+                        <label key={mode}>
+                          <input
+                            type="radio"
+                            name="trainingMode"
+                            required
+                            value={mode}
+                            checked={trainingMode === mode}
+                            onChange={() => setTrainingMode(mode)}
+                          />
+                          {mode}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <label htmlFor="training-goals">
+                    What does your team want to learn?{" "}
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="training-goals"
+                    name="trainingGoals"
+                    required
+                    rows={4}
+                    maxLength={1500}
+                    value={trainingGoals}
+                    onChange={(e) => {
+                      setTrainingGoals(e.target.value);
+                      setError("");
+                    }}
+                    placeholder="e.g. everyday AI tools, automating reports, or AI for developers"
+                    aria-describedby={error ? "company-error" : undefined}
+                  />
+                  {error && (
+                    <p id="company-error" role="alert" className="form-error">
+                      {error}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    className="button button-lime registration-submit"
+                  >
+                    Continue <ArrowRight size={18} />
+                  </button>
+                </form>
+              )}
               {step === "contact" && (
                 <div className="registration-contact">
                   <p className="registration-summary">
                     {interest && interests[interest]}
                     <span>·</span>
-                    {level}
-                    {level === "Other" && qualificationYear.trim()
+                    {isCompany ? (
+                      <>
+                        {companyName.trim()}
+                        <span>·</span>
+                        {teamSize} {teamSize === "1" ? "person" : "people"}
+                        <span>·</span>
+                        {trainingMode}
+                      </>
+                    ) : (
+                      level
+                    )}
+                    {!isCompany && level === "Other" && qualificationYear.trim()
                       ? ` — ${qualificationYear.trim()}`
                       : ""}
                     {interest === "tuition" && board && (
@@ -453,6 +627,26 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Name"
                       />
+                      {isCompany && (
+                        <>
+                          <label htmlFor="registration-email">
+                            Work email <span aria-hidden="true">*</span>
+                          </label>
+                          <input
+                            id="registration-email"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            required
+                            maxLength={254}
+                            pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                            title="Enter an email address like name@company.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="name@company.com"
+                          />
+                        </>
+                      )}
                       <label htmlFor="registration-phone">
                         WhatsApp number <span aria-hidden="true">*</span>
                       </label>
@@ -473,14 +667,16 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
                           error ? "registration-error" : undefined
                         }
                       />
-                      <div className="registration-offer">
-                        <strong>2 free trial classes · In person</strong>
-                        <p>
-                          <MapPin size={16} aria-hidden="true" />
-                          {siteConfig.location}
-                        </p>
-                        <p>We’ll confirm timings personally on WhatsApp.</p>
-                      </div>
+                      {!isCompany && (
+                        <div className="registration-offer">
+                          <strong>2 free trial classes · In person</strong>
+                          <p>
+                            <MapPin size={16} aria-hidden="true" />
+                            {siteConfig.location}
+                          </p>
+                          <p>We’ll confirm timings personally on WhatsApp.</p>
+                        </div>
+                      )}
                       <label className="registration-check">
                         <input
                           name="consent"
@@ -490,10 +686,9 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
                           onChange={(e) => setConsent(e.target.checked)}
                         />
                         <span>
-                          I am a parent/guardian or adult student. I agree that
-                          NovaAI Academy may save these details and contact me
-                          on WhatsApp about my learning enquiry and any selected
-                          trial classes.
+                          {isCompany
+                            ? "I agree that NovaAI Academy may save these details and contact me on WhatsApp and by email about this training enquiry."
+                            : "I am a parent/guardian or adult student. I agree that NovaAI Academy may save these details and contact me on WhatsApp about my learning enquiry and any selected trial classes."}
                         </span>
                       </label>
                       {error && (
@@ -512,7 +707,9 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
                       >
                         {pending
                           ? "Saving your enquiry…"
-                          : "Request my free trial classes"}
+                          : isCompany
+                            ? companyProgramme.cta
+                            : "Request my free trial classes"}
                         <ArrowRight size={18} />
                       </button>
                     </fieldset>
@@ -525,7 +722,10 @@ function JourneySteps({ onClose }: { onClose: () => void }) {
       </div>
       <div className="registration-footer">
         <span>Prefer a conversation?</span>
-        <WhatsAppLink className="registration-whatsapp">
+        <WhatsAppLink
+          className="registration-whatsapp"
+          message={isCompany ? companyEnquiry.whatsappMessage : undefined}
+        >
           Message on WhatsApp
         </WhatsAppLink>
       </div>

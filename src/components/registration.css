@@ -135,7 +135,18 @@
   gap: 16px;
 }
 .interest-choices {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1000px) {
+  .interest-choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .interest-choices .registration-choice {
+    padding: 26px 20px;
+  }
+  .interest-choices .registration-choice strong {
+    font-size: 21px;
+  }
 }
 .interest-choices .registration-choice {
   display: flex;
@@ -202,6 +213,7 @@
   font-size: 17px;
 }
 .registration-contact,
+.registration-company,
 .registration-other {
   max-width: 520px;
   margin: 0 auto;
@@ -229,13 +241,16 @@
 .registration-summary > span {
   padding: 0 10px;
 }
-.registration-contact fieldset {
+.registration-contact fieldset,
+.registration-company fieldset {
   min-width: 0;
   border: 0;
   padding: 0;
   margin: 0;
 }
 .registration-contact label,
+.registration-company label,
+.registration-company legend,
 .registration-other label {
   display: block;
   font-size: 13px;
@@ -243,6 +258,8 @@
   font-weight: 500;
 }
 .registration-contact input:not([type="checkbox"]),
+.registration-company input:not([type="radio"]),
+.registration-company textarea,
 .registration-other input {
   display: block;
   width: 100%;
@@ -255,6 +272,45 @@
   background: #fff;
   color: #241c35;
 }
+.registration-company textarea {
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+.registration-company legend {
+  padding: 0;
+}
+.registration-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 20px;
+}
+.registration-modes label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid #d4c9df;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+.registration-modes label:has(:checked) {
+  border-color: #7041ce;
+  background: #f4edff;
+}
+.registration-modes input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #6636c4;
+}
+.registration-company input::placeholder,
+.registration-company textarea::placeholder,
 .registration-contact input::placeholder,
 .registration-other input::placeholder {
   color: #726a79;

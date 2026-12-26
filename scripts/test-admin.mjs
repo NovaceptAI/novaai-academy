@@ -402,6 +402,54 @@ try {
   await page
     .getByRole("button", { name: "Close registration details" })
     .click();
+  // A company enquiry is listed as one and never offered student trial classes.
+  const companyResponse = await request("/api/orientation", {
+    method: "POST",
+    body: {
+      schemaVersion: "9",
+      route: "company",
+      company: "Example Company",
+      teamSize: "12",
+      trainingMode: "Online",
+      trainingGoals: "Automating reports",
+      contact: "Test Manager",
+      email: "manager@example.com",
+      phone: "919999999999",
+      consent: "yes",
+    },
+  });
+  assert.equal(companyResponse.status, 201);
+  await page.getByLabel("Search registrations").fill("");
+  await page.getByRole("button", { name: "Refresh", exact: true }).click();
+  await page.getByRole("heading", { name: "Test Manager" }).waitFor();
+  await page.getByLabel("Learning route").selectOption("company");
+  assert.equal(await page.locator(".record").count(), 1);
+  const companyCard = await page.locator(".record").textContent();
+  assert.ok(companyCard.includes("Example Company"));
+  assert.ok(companyCard.includes("Training: Online · Team size: 12"));
+  await page.getByRole("button", { name: "View / follow up" }).click();
+  const companyDetails = await page.locator("#detail-fields").textContent();
+  for (const value of [
+    "Training for my company",
+    "manager@example.com",
+    "Automating reports",
+  ])
+    assert.ok(companyDetails.includes(value));
+  const companyMessage = new URL(
+    await page
+      .getByRole("link", { name: "Message on WhatsApp" })
+      .getAttribute("href"),
+  ).searchParams.get("text");
+  assert.ok(companyMessage.includes("AI training for Example Company"));
+  for (const value of [companyCard, companyDetails, companyMessage])
+    assert.ok(!/trial|undefined/i.test(value));
+  const companyCsv = await (
+    await request("/api/admin/registrations.csv", { cookie: newCookie })
+  ).text();
+  assert.ok(companyCsv.includes("manager@example.com"));
+  await page
+    .getByRole("button", { name: "Close registration details" })
+    .click();
   await page.route("**/api/admin/registrations", (route) =>
     route.fulfill({
       status: 401,

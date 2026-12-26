@@ -1,7 +1,62 @@
 import { ArrowUpRight, Check, Download, Plus } from "lucide-react";
+import { companyProgramme } from "../data/company";
 import { programmes, syllabus } from "../data/programmes";
 import { learningRoutes } from "../data/tuition";
 import { SectionLabel } from "./Shared";
+
+function CompanyProgramme() {
+  const p = companyProgramme;
+  return (
+    <details
+      id={`programme-${p.id}`}
+      className={`programme programme-${p.color}`}
+    >
+      <summary>
+        <span className="eyebrow programme-index">
+          0{programmes.length + 1}
+        </span>
+        <span className="programme-title">
+          {p.name}
+          <small>{p.audience}</small>
+        </span>
+        <span className="programme-status eyebrow">
+          {p.formats.map((format) => format.name.toUpperCase()).join(" · ")}
+        </span>
+        <Plus size={22} />
+      </summary>
+      <div className="programme-content">
+        <p className="programme-description">{p.description}</p>
+        <h3 className="eyebrow">Training format</h3>
+        <ul>
+          {[p.price, p.groupSize, p.delivery].map((item) => (
+            <li key={item}>
+              <Check size={15} />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="programme-sessions">
+          {p.formats.map((format) => (
+            <div className="programme-outcome" key={format.name}>
+              <h3 className="eyebrow">
+                {format.name}
+                {format.length && ` (${format.length})`}
+              </h3>
+              <p className="programme-session-price">
+                ₹{format.price.toLocaleString("en-IN")}
+              </p>
+              <p>{format.description}</p>
+            </div>
+          ))}
+        </div>
+        <p className="programme-readiness">{p.note}</p>
+        <a href={p.enquiryHref} className="button button-dark">
+          {p.cta} <ArrowUpRight size={17} />
+        </a>
+      </div>
+    </details>
+  );
+}
 
 export function Programmes() {
   return (
@@ -84,6 +139,7 @@ export function Programmes() {
               </div>
             </details>
           ))}
+          <CompanyProgramme />
         </div>
         <p className="programme-note">{syllabus.statusNote}</p>
         <div className="syllabus-download" aria-labelledby="syllabus-heading">

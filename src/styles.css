@@ -7,6 +7,7 @@
   --lime: #d5fb58;
   --cyan: #a4e9ef;
   --lilac: #d8cff7;
+  --peach: #ffd2b3;
   --orange: #ff873b;
   --purple: #613bc5;
   --paper: #fffaf2;
@@ -717,7 +718,7 @@ h1 {
 }
 .cohort-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 .cohort-card {
@@ -737,6 +738,21 @@ h1 {
 }
 .cohort-card.lilac {
   --card-accent: var(--lilac);
+}
+.cohort-card.peach {
+  --card-accent: var(--peach);
+}
+.cohort-card-split {
+  position: relative;
+}
+.cohort-card-split h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cohort-card-split .card-link {
+  position: relative;
+  z-index: 1;
 }
 .card-top {
   display: flex;
@@ -890,6 +906,42 @@ h1 {
 }
 .cohort-card:hover .art-innovators b {
   transform: scale(1.5);
+}
+.art-teams i {
+  position: absolute;
+  width: 104px;
+  height: 46px;
+  border: 1px solid #b56a35;
+  border-radius: 10px;
+  background: #ffe9d8;
+  left: calc(50% - 52px);
+  top: calc(50% - 23px);
+}
+.art-teams b {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #b56a35;
+  border-radius: 50%;
+  background: #f3b083;
+  left: calc(50% - 47px);
+  top: calc(50% - 56px);
+  transition: transform 0.4s;
+}
+.art-teams b:nth-of-type(3n + 2) {
+  left: calc(50% - 11px);
+}
+.art-teams b:nth-of-type(3n) {
+  left: calc(50% + 25px);
+}
+.art-teams b:nth-of-type(n + 4) {
+  top: calc(50% + 34px);
+}
+.cohort-card:hover .art-teams b {
+  transform: translateY(5px);
+}
+.cohort-card:hover .art-teams b:nth-of-type(n + 4) {
+  transform: translateY(-5px);
 }
 .cohort-card-copy {
   padding: 25px 23px 0;
@@ -1185,6 +1237,24 @@ h1 {
 .programme-lilac {
   --programme-accent: var(--lilac);
 }
+.programme-peach {
+  --programme-accent: #f3b083;
+}
+.programme-sessions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.programme-sessions .programme-outcome {
+  margin-bottom: 0;
+}
+.programme-outcome .programme-session-price {
+  font:
+    500 22px "Space Grotesk",
+    sans-serif;
+  margin-bottom: 10px;
+}
 .programme-index {
   border-left: 4px solid var(--programme-accent);
   padding-left: 10px;
@@ -1296,6 +1366,10 @@ h1 {
   .programme-detail-grid {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+  .programme-sessions {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
   .programme-outcome {
     padding: 16px;
@@ -1996,6 +2070,9 @@ footer {
   }
 }
 @media (max-width: 1150px) {
+  .cohort-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .container {
     width: calc(100% - 72px);
   }
@@ -2810,6 +2887,16 @@ footer {
   }
 }
 
+/* Two cards per row: keep prices aligned without the narrow-column gaps. */
+@media (min-width: 641px) and (max-width: 1150px) {
+  .cohort-cards .cohort-card-copy > p:not(.eyebrow) {
+    min-height: 0;
+  }
+  .cohort-cards .cohort-card-copy > h3 + p:not(.eyebrow) {
+    min-height: 68px;
+  }
+}
+
 /* Learning routes share the existing academy palette and type system. */
 .sr-only {
   position: absolute;
@@ -3189,6 +3276,9 @@ footer {
 }
 .intake-summary p:nth-child(3) {
   border-left-color: #008b92;
+}
+.intake-summary p:nth-child(4) {
+  border-left-color: #7d9a2b;
 }
 .intake-summary strong,
 .intake-summary span {

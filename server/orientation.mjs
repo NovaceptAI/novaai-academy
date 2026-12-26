@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { createAdminHandler } from "./admin.mjs";
-import { validateEnquiry } from "./enquiry.mjs";
+import { validateCompanyEnquiry, validateEnquiry } from "./enquiry.mjs";
 
 const directory =
   process.env.REGISTRATION_DIR || "/var/lib/novaai-academy/registrations";
@@ -60,8 +60,11 @@ const server = http.createServer(async (req, res) => {
     }
     if (!body || typeof body !== "object")
       return reply(400, { error: "Invalid registration" });
-    if (["4", "5", "6", "7", "8"].includes(body.schemaVersion)) {
-      const enquiry = validateEnquiry(body);
+    if (["4", "5", "6", "7", "8", "9"].includes(body.schemaVersion)) {
+      const enquiry =
+        body.schemaVersion === "9"
+          ? validateCompanyEnquiry(body)
+          : validateEnquiry(body);
       if (!enquiry) return reply(400, { error: "Invalid enquiry details" });
       const reference = randomUUID();
       await writeFile(

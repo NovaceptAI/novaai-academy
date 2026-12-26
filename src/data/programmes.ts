@@ -32,7 +32,7 @@ export const syllabus = {
   description:
     "Explore the three-term learning journeys, projects, assessment and fees for AI Explorers (Class 6–8), AI Builders (Class 9–12) and AI Innovators (University), plus school exam support.",
   scopeNote:
-    "This PDF covers all three AI programmes. School computer tuition is matched separately to the student’s own syllabus. See registration below for the current venue and free trial details.",
+    "This PDF covers the three student AI programmes. School computer tuition is matched separately to the student’s own syllabus. See registration below for the current venue and free trial details.",
   statusNote:
     "School AI programmes span 10 teaching months across three terms, with 15 students per batch. AI Innovators spans nine teaching months on a university calendar, with 12 students per batch. See the syllabus for fees and exam support. Final batch timings are confirmed before enrolment.",
 };

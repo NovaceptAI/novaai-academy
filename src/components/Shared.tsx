@@ -4,14 +4,16 @@ import { siteConfig } from "../data/site-config";
 export function WhatsAppLink({
   children = "Ask on WhatsApp",
   className = "button button-outline",
+  message = siteConfig.trialOffer.whatsappMessage,
 }: {
   children?: ReactNode;
   className?: string;
+  message?: string;
 }) {
   return (
     <a
       className={className}
-      href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.trialOffer.whatsappMessage)}`}
+      href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
     >

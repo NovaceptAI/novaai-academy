@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ArrowUpRight, CalendarDays, Check, MapPin } from "lucide-react";
 import { siteConfig } from "../data/site-config";
 import { Brand, WhatsAppLink } from "./Shared";
@@ -89,6 +90,9 @@ export function Contact() {
   );
 }
 export function Footer() {
+  // Added in the browser: a year fixed at build time would go out of date.
+  const [year, setYear] = useState<number | null>(null);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   return (
     <footer>
       <div className="container">
@@ -132,8 +136,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {siteConfig.name} by{" "}
-            {siteConfig.parent}
+            © {year} {siteConfig.name} by {siteConfig.parent}
           </span>
           <span className="eyebrow">STAY CURIOUS. BUILD SOMETHING.</span>
           <a href="#home">Back to top ↑</a>

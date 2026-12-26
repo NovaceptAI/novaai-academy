@@ -11,8 +11,12 @@ import "./styles.css";
 import App from "./App";
 import { initAnalytics } from "./lib/analytics";
 initAnalytics();
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!;
+const app = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+// Builds are pre-rendered (scripts/prerender.mjs); the dev server is not.
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, app);
+else ReactDOM.createRoot(root).render(app);

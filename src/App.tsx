@@ -10,11 +10,13 @@ import { LearningRoutes } from "./components/LearningRoutes";
 import { Tuition } from "./components/Tuition";
 import BuildLab from "./components/BuildLab";
 import { RegistrationJourney } from "./components/RegistrationJourney";
-const registrationHashes = ["register", "orientation", "contact"];
+const companyHash = "register-company";
+const registrationHashes = ["register", "orientation", "contact", companyHash];
 export default function App() {
-  const [registrationOpen, setRegistrationOpen] = useState(() =>
-    registrationHashes.includes(window.location.hash.slice(1)),
-  );
+  // Set from the URL after mounting, so the pre-rendered page always matches.
+  const [registration, setRegistration] = useState<
+    "student" | "company" | null
+  >(null);
   const returnLocation = useRef({
     hash: "#home",
     scroll: 0,
@@ -28,7 +30,7 @@ export default function App() {
         window.location.search +
         returnLocation.current.hash,
     );
-    setRegistrationOpen(false);
+    setRegistration(null);
     requestAnimationFrame(() => {
       window.scrollTo({
         top: returnLocation.current.scroll,
@@ -49,7 +51,9 @@ export default function App() {
         return;
       const anchor =
         event.target instanceof Element
-          ? event.target.closest('a[href="#register"]')
+          ? event.target.closest(
+              `a[href="#register"], a[href="#${companyHash}"]`,
+            )
           : null;
       if (
         anchor &&
@@ -67,7 +71,13 @@ export default function App() {
       if (id === "orientation" || id === "contact") {
         window.history.replaceState(null, "", "#register");
       }
-      setRegistrationOpen(registrationHashes.includes(id));
+      setRegistration(
+        !registrationHashes.includes(id)
+          ? null
+          : id === companyHash
+            ? "company"
+            : "student",
+      );
       if (id.startsWith("programme-")) {
         const el = document.getElementById(id);
         if (el instanceof HTMLDetailsElement) el.open = true;
@@ -103,7 +113,7 @@ export default function App() {
       </main>
       <Footer />
       <RegistrationJourney
-        open={registrationOpen}
+        audience={registration}
         onClose={closeRegistration}
       />
     </>

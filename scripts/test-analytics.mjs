@@ -234,6 +234,41 @@ try {
     assert.ok(!JSON.stringify(tuitionEvents).includes(privateValue));
   await tuition.context.close();
 
+  const company = await openPage({ route: "/#register-company" });
+  await company.page.getByLabel("Company name").fill("Private Company");
+  await company.page.getByLabel("Team size").fill("4321");
+  await company.page.getByLabel("Online").check();
+  await company.page
+    .getByLabel("What does your team want to learn?")
+    .fill("Private training goals");
+  await company.page
+    .getByRole("button", { name: "Continue", exact: true })
+    .click();
+  await company.page.getByLabel("Name").fill("Private Manager");
+  await company.page.getByLabel("Work email").fill("private@example.com");
+  await company.page.getByLabel("WhatsApp number").fill("9999999999");
+  await company.page.locator('[name="consent"]').check();
+  await company.page.route("**/api/orientation", (route) =>
+    route.fulfill({ status: 201, json: { reference: "company-private-test" } }),
+  );
+  await company.page
+    .getByRole("button", { name: "Request a quote", exact: true })
+    .click();
+  await company.page.locator(".registration-confirmation").waitFor();
+  const companyEvents = await events(company.page);
+  assert.deepEqual(
+    companyEvents
+      .filter((row) => row[1] === "enquiry_step_complete")
+      .map((row) => ({ step: row[2].step, interest: row[2].interest })),
+    [1, 2, 3].map((step) => ({ step: String(step), interest: "company" })),
+  );
+  assert.ok(
+    !/Private|private@|4321|9999999999|company-private/.test(
+      JSON.stringify(companyEvents),
+    ),
+  );
+  await company.context.close();
+
   for (const options of [
     { privacy: true, route: "/#register" },
     { bot: true, route: "/#register" },

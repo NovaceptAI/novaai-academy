@@ -12,16 +12,16 @@ In **Admin → Data streams → Academy web stream**, turn **Enhanced measuremen
 
 ## Events
 
-| Event                   | Trigger                                           | Application-supplied event details                                           |
-| ----------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `page_view`             | One public page load                              | Fixed homepage URL/title                                                     |
-| `enquiry_start`         | Each opening of the registration journey          | No visitor details                                                           |
-| `enquiry_step_complete` | First completion of each step in that journey     | `step` (1–3, or 1–4 for tuition), `interest` (`ai`, `tuition`, `other`) only |
-| `generate_lead`         | Registration API has saved and confirmed a record | Fixed method `registration_form`; no learner details                         |
-| `whatsapp_click`        | Academy WhatsApp link clicked                     | Placement (`registration` / `general`)                                       |
-| `file_download`         | AI syllabus download clicked                      | Fixed PDF filename and extension                                             |
+| Event                   | Trigger                                           | Application-supplied event details                                                      |
+| ----------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `page_view`             | One public page load                              | Fixed homepage URL/title                                                                |
+| `enquiry_start`         | Each opening of the registration journey          | No visitor details                                                                      |
+| `enquiry_step_complete` | First completion of each step in that journey     | `step` (1–3, or 1–4 for tuition), `interest` (`ai`, `tuition`, `other`, `company`) only |
+| `generate_lead`         | Registration API has saved and confirmed a record | Fixed method `registration_form`; no learner details                                    |
+| `whatsapp_click`        | Academy WhatsApp link clicked                     | Placement (`registration` / `general`)                                                  |
+| `file_download`         | AI syllabus download clicked                      | Fixed PDF filename and extension                                                        |
 
-The final contact step completes only after the server confirms saving: step 3 for AI/undecided, step 4 for tuition. Tuition step 3 records board selection using only the step number and `tuition` interest category. Going Back does not count the same stage twice for the same interest; switching interests starts that category’s stage counts. Closing and reopening starts a new journey. No class, qualification/year, board, selected course, custom course name, contact information or draft answers enter Analytics.
+The final contact step completes only after the server confirms saving: step 3 for AI/undecided, step 4 for tuition. Tuition step 3 records board selection using only the step number and `tuition` interest category. Going Back does not count the same stage twice for the same interest; switching interests starts that category’s stage counts. Closing and reopening starts a new journey. "Request a quote" links record company step 1 on opening because they skip the interest question. Company name, team size, email and training goals never enter Analytics. No class, qualification/year, board, selected course, custom course name, contact information or draft answers enter Analytics.
 
 Clicks measure intent, not whether a WhatsApp message was sent or a download completed. Registration failures are not counted as leads. Names, contact numbers, qualification details, questions, school names, references and WhatsApp message URLs are never passed to the application's analytics events. Page locations omit all query strings and hashes; referrers retain only the origin. This intentionally omits arbitrary UTM campaign values as well. Referral domains remain available, but visits from a plain QR code or untagged WhatsApp link can appear as direct traffic.
 
@@ -29,7 +29,7 @@ Advertising storage, advertising user data and ad personalization are denied. Go
 
 ## Viewing reports
 
-Open the Academy property in Google Analytics. **Reports → Realtime** is the initial check. Standard reports show users, sessions and acquisition sources after processing. Events show `generate_lead`, `whatsapp_click` and `file_download`. Mark `generate_lead` as a key event in GA4 to highlight saved registrations; no account access is available from the supplied tag alone. Use `enquiry_start` and `enquiry_step_complete` to compare starts and completions. In GA4, register `step` and `interest` as event-scoped custom dimensions if you want to break these down in reports; the only interest values sent are `ai`, `tuition` and `other`. Treat the private registration dashboard as the source of truth: visitors using privacy signals or blockers are intentionally not tracked, and GA4 does not backfill pre-installation traffic.
+Open the Academy property in Google Analytics. **Reports → Realtime** is the initial check. Standard reports show users, sessions and acquisition sources after processing. Events show `generate_lead`, `whatsapp_click` and `file_download`. Mark `generate_lead` as a key event in GA4 to highlight saved registrations; no account access is available from the supplied tag alone. Use `enquiry_start` and `enquiry_step_complete` to compare starts and completions. In GA4, register `step` and `interest` as event-scoped custom dimensions if you want to break these down in reports; the only interest values sent are `ai`, `tuition`, `other` and `company`. Treat the private registration dashboard as the source of truth: visitors using privacy signals or blockers are intentionally not tracked, and GA4 does not backfill pre-installation traffic.
 
 ## Verification
 

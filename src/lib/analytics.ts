@@ -36,7 +36,7 @@ export function trackEnquiryStart() {
 export function trackEnquiryStep(step: 1 | 2 | 3 | 4, interest: string) {
   if (
     ![1, 2, 3, 4].includes(step) ||
-    !["ai", "tuition", "other"].includes(interest)
+    !["ai", "tuition", "other", "company"].includes(interest)
   )
     return;
   sendEvent("enquiry_step_complete", { step: String(step), interest });

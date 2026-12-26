@@ -9,6 +9,7 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
+import { companyProgramme } from "../data/company";
 import { cohorts, siteConfig, stages } from "../data/site-config";
 const icons = [Scan, Lightbulb, Sparkles, Code2, Workflow, ArrowUpRight];
 export function Hero() {
@@ -40,7 +41,7 @@ export function Hero() {
             For Class 6–12 and university students. Explore AI, strengthen
             computer science foundations and build practical projects.
           </p>
-          <p className="hero-tools-benefit">{siteConfig.toolsBenefit}</p>
+          <p className="hero-tools-benefit">{siteConfig.toolsBenefitScoped}</p>
           <div className="intake-summary">
             {cohorts.map((cohort) => (
               <p key={cohort.id}>
@@ -56,6 +57,16 @@ export function Hero() {
                 <span>{cohort.outcome}</span>
               </p>
             ))}
+            <p>
+              <strong>
+                {companyProgramme.audience} · {companyProgramme.price}
+              </strong>
+              <span>
+                {companyProgramme.groupSize} · {companyProgramme.delivery}
+              </span>
+              <span>{companyProgramme.skills.join(" · ")}</span>
+              <span>{companyProgramme.tag}</span>
+            </p>
           </div>
           <p className="intake-note">
             Limited first intake, across smaller batches grouped by class,

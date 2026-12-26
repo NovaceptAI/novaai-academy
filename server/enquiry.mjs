@@ -1,8 +1,59 @@
 import orientation from "../src/data/orientation.json" with { type: "json" };
 import trialOffer from "../src/data/trial-offer.json" with { type: "json" };
+import companyEnquiry from "../src/data/company-enquiry.json" with { type: "json" };
 import interests from "../src/data/enquiry-interests.json" with { type: "json" };
 import tuitionBoards from "../src/data/tuition-boards.json" with { type: "json" };
 import tuitionCourses from "../src/data/tuition-courses.json" with { type: "json" };
+
+const hasControlCharacters = (value, allowed = []) =>
+  Array.from(value).some((character) => {
+    const code = character.charCodeAt(0);
+    return (code < 32 || code === 127) && !allowed.includes(code);
+  });
+
+// Company training enquiries have no student, class or trial-class details.
+export function validateCompanyEnquiry(body) {
+  const clean = {};
+  for (const [key, max] of Object.entries({
+    company: 150,
+    teamSize: 4,
+    trainingMode: 40,
+    trainingGoals: 1500,
+    contact: 100,
+    email: 254,
+    phone: 16,
+  })) {
+    const value = body[key];
+    if (
+      typeof value !== "string" ||
+      !value.trim() ||
+      value.length > max ||
+      // Only the free-text answer may contain tabs and line breaks.
+      hasControlCharacters(value, key === "trainingGoals" ? [9, 10, 13] : [])
+    )
+      return null;
+    clean[key] = value.trim();
+  }
+  if (
+    body.route !== "company" ||
+    body.consent !== "yes" ||
+    !/^[1-9][0-9]{0,3}$/.test(clean.teamSize) ||
+    !companyEnquiry.modes.includes(clean.trainingMode) ||
+    !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean.email) ||
+    !/^\+?[1-9][0-9]{9,14}$/.test(clean.phone)
+  )
+    return null;
+  return {
+    ...clean,
+    schemaVersion: 9,
+    route: "company",
+    interest: companyEnquiry.label,
+    enquiryType: "company",
+    event: null,
+    consent:
+      "Company-training enquiry WhatsApp and email contact; notice v6, 2026-12-26",
+  };
+}
 
 // The short first-contact form has its own schema. Do not require legacy
 // admission details or manufacture a student name from the contact's name.
