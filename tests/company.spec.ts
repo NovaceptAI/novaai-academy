@@ -35,8 +35,12 @@ test("AI for Teams appears in the hero, cards and accordion without student term
   const hero = page.locator(".intake-summary > p");
   await expect(hero).toHaveCount(4);
   await expect(hero.nth(3)).toContainText(
-    "Companies · From ₹25,000 per session",
+    "Companies · From ₹25,000 for a half day",
   );
+  await expect(page.locator(".hero-companies-heading")).toHaveText(
+    "For companies: training built around your team’s work.",
+  );
+  await expect(page.locator("body")).not.toContainText("per session");
   const card = page.locator(".cohort-cards > *").nth(3);
   await expect(card).toContainText("04 / COMPANIES");
   await expect(card).toContainText("Put AI to work.");

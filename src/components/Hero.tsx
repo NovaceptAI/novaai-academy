@@ -57,6 +57,9 @@ export function Hero() {
                 <span>{cohort.outcome}</span>
               </p>
             ))}
+          </div>
+          <p className="hero-companies-heading">{companyProgramme.heading}</p>
+          <div className="intake-summary intake-summary-companies">
             <p>
               <strong>
                 {companyProgramme.audience} · {companyProgramme.price}

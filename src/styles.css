@@ -3250,7 +3250,8 @@ footer {
   gap: 0.8rem;
   margin: 1.2rem 0;
 }
-.hero-tools-benefit {
+.hero-tools-benefit,
+.hero-companies-heading {
   margin-top: 1rem;
   font-weight: 600;
   font-size: 0.9rem;
@@ -3277,7 +3278,7 @@ footer {
 .intake-summary p:nth-child(3) {
   border-left-color: #008b92;
 }
-.intake-summary p:nth-child(4) {
+.intake-summary-companies p {
   border-left-color: #7d9a2b;
 }
 .intake-summary strong,

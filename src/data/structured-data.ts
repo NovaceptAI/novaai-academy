@@ -54,7 +54,7 @@ export const structuredData = {
         "@type": "UnitPriceSpecification",
         minPrice: companyProgramme.priceFrom,
         priceCurrency: "INR",
-        unitText: "session",
+        unitText: "half day",
       },
     },
   ],
